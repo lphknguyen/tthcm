@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Ôn Tập Tư Tưởng Hồ Chí Minh (130 Câu)</title>
+  <title>Ôn Tập Tư Tưởng Hồ Chí Minh (130 Câu + 2 Đề Thi)</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -14,6 +14,8 @@
       --border: #e2e8f0;
       --primary: #2563eb;
       --primary-bg: #eff6ff;
+      --accent: #7c3aed;
+      --accent-bg: #f3e8ff;
       --ok: #15803d;
       --ok-bg: #dcfce7;
       --ok-border: #22c55e;
@@ -31,6 +33,8 @@
       --border: #334155;
       --primary: #3b82f6;
       --primary-bg: rgba(59, 130, 246, 0.15);
+      --accent: #a78bfa;
+      --accent-bg: rgba(167, 139, 250, 0.18);
       --ok: #4ade80;
       --ok-bg: rgba(34, 197, 94, 0.18);
       --ok-border: #22c55e;
@@ -48,7 +52,6 @@
       line-height: 1.5;
       padding-bottom: 40px;
     }
-    /* Sticky top bar + thin progress */
     .top-header {
       position: sticky;
       top: 0;
@@ -69,25 +72,51 @@
       transition: width 0.25s ease;
     }
     .header-inner {
-      max-width: 640px;
+      max-width: 660px;
       margin: 0 auto;
-      padding: 10px 16px;
+      padding: 10px 14px;
       display: flex;
       flex-direction: column;
       gap: 8px;
+    }
+    /* Segmented mode switch: 130 Câu vs Đề thi */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-hover);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 7px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .mode-tab.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow);
     }
     .stats-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.875rem;
+      font-size: 0.85rem;
       font-weight: 600;
     }
     .stats-badges {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
     .badge {
@@ -99,13 +128,6 @@
     }
     .badge-ok { color: var(--ok); background: var(--ok-bg); }
     .badge-err { color: var(--err); background: var(--err-bg); }
-    .actions-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
     .filters {
       display: flex;
       gap: 6px;
@@ -127,6 +149,7 @@
       white-space: nowrap;
       min-height: 34px;
       transition: all 0.15s ease;
+      font-family: inherit;
     }
     .chip.active {
       background: var(--primary);
@@ -137,29 +160,29 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      padding: 6px 10px;
+      padding: 5px 10px;
       border-radius: 8px;
       font-size: 0.8125rem;
       font-weight: 600;
       cursor: pointer;
-      min-height: 36px;
+      min-height: 34px;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
+      font-family: inherit;
     }
     .icon-btn:active { transform: scale(0.98); }
     .toggle-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.8125rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
-      padding-top: 2px;
     }
     .switch-label {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       cursor: pointer;
       user-select: none;
     }
@@ -169,33 +192,50 @@
       accent-color: var(--primary);
       cursor: pointer;
     }
-    /* Main Container */
     .container {
-      max-width: 640px;
-      margin: 16px auto 0;
+      max-width: 660px;
+      margin: 14px auto 0;
       padding: 0 14px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px 16px;
+      padding: 16px;
       box-shadow: var(--shadow);
-      scroll-margin-top: 155px;
+      scroll-margin-top: 185px;
     }
     .q-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-bottom: 8px;
-      font-size: 0.8125rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--primary);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
+      flex-wrap: wrap;
+    }
+    .q-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .q-tag {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 600;
+      background: var(--surface-hover);
+      color: var(--text-muted);
+    }
+    .q-tag.new-q {
+      background: var(--accent-bg);
+      color: var(--accent);
     }
     .q-status {
       font-size: 0.75rem;
@@ -206,7 +246,7 @@
     .q-status.correct { background: var(--ok-bg); color: var(--ok); }
     .q-status.wrong { background: var(--err-bg); color: var(--err); }
     .q-text {
-      font-size: 1.05rem;
+      font-size: 1.03rem;
       font-weight: 600;
       margin: 0 0 14px;
       line-height: 1.5;
@@ -218,71 +258,56 @@
     }
     .opt-btn {
       width: 100%;
-      min-height: 52px;
-      padding: 12px 14px;
+      min-height: 50px;
+      padding: 11px 13px;
       border: 1.5px solid var(--border);
       border-radius: 11px;
       background: var(--surface);
       color: var(--text);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       line-height: 1.45;
       text-align: left;
       display: flex;
       align-items: flex-start;
-      gap: 12px;
+      gap: 11px;
       cursor: pointer;
       transition: background 0.15s, border-color 0.15s, transform 0.08s;
       font-family: inherit;
     }
-    .opt-btn:hover:not(:disabled) {
-      background: var(--surface-hover);
-    }
-    .opt-btn:active:not(:disabled) {
-      transform: scale(0.99);
-    }
-    .opt-btn:disabled {
-      cursor: default;
-    }
+    .opt-btn:hover:not(:disabled) { background: var(--surface-hover); }
+    .opt-btn:active:not(:disabled) { transform: scale(0.99); }
+    .opt-btn:disabled { cursor: default; }
     .opt-letter {
-      width: 28px;
-      height: 28px;
+      width: 27px;
+      height: 27px;
       border-radius: 7px;
       background: var(--surface-hover);
       color: var(--text-muted);
       font-weight: 700;
-      font-size: 0.875rem;
+      font-size: 0.85rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       margin-top: 1px;
     }
-    .opt-text {
-      flex: 1;
-      padding-top: 2px;
-    }
+    .opt-text { flex: 1; padding-top: 2px; }
     .opt-btn.is-correct {
       background: var(--ok-bg);
       border-color: var(--ok-border);
       color: var(--text);
       font-weight: 600;
     }
-    .opt-btn.is-correct .opt-letter {
-      background: var(--ok-border);
-      color: #fff;
-    }
+    .opt-btn.is-correct .opt-letter { background: var(--ok-border); color: #fff; }
     .opt-btn.is-wrong {
       background: var(--err-bg);
       border-color: var(--err-border);
       color: var(--text);
     }
-    .opt-btn.is-wrong .opt-letter {
-      background: var(--err-border);
-      color: #fff;
-    }
+    .opt-btn.is-wrong .opt-letter { background: var(--err-border); color: #fff; }
     .empty-state {
       text-align: center;
-      padding: 48px 20px;
+      padding: 44px 20px;
       background: var(--surface);
       border: 1px dashed var(--border);
       border-radius: 14px;
@@ -297,6 +322,11 @@
       <div class="progress-fill" id="progressFill"></div>
     </div>
     <div class="header-inner">
+      <div class="mode-tabs" id="modeTabs">
+        <button class="mode-tab active" data-mode="bank130">📚 Bộ 130 Câu</button>
+        <button class="mode-tab" data-mode="exams">📝 Đề Thi (Đề 1 & Đề 2)</button>
+      </div>
+
       <div class="stats-row">
         <div class="stats-badges">
           <span class="badge" id="statDone">0 / 130</span>
@@ -304,19 +334,12 @@
           <span class="badge badge-err" id="statWrong">0 sai</span>
         </div>
         <div style="display:flex; gap:6px;">
-          <button class="icon-btn" id="btnReset" title="Làm lại từ đầu">↺ Reset</button>
+          <button class="icon-btn" id="btnReset" title="Làm lại mục hiện tại">↺ Reset</button>
           <button class="icon-btn" id="btnTheme" title="Đổi giao diện Sáng/Tối">🌓</button>
         </div>
       </div>
 
-      <div class="filters" id="filterBar">
-        <button class="chip active" data-filter="all">Tất cả (130)</button>
-        <button class="chip" data-filter="1-30">Câu 1–30</button>
-        <button class="chip" data-filter="31-60">Câu 31–60</button>
-        <button class="chip" data-filter="61-90">Câu 61–90</button>
-        <button class="chip" data-filter="91-130">Câu 91–130</button>
-        <button class="chip" data-filter="wrong" id="chipWrong">Câu làm sai (0)</button>
-      </div>
+      <div class="filters" id="filterBar"></div>
 
       <div class="toggle-row">
         <label class="switch-label">
@@ -330,14 +353,34 @@
   <main class="container" id="quizContainer"></main>
 
   <script>
-    const QUESTIONS = [{"id": 1, "q": "Sinh thời, khi ở miền Nam, cụ Nguyễn Sinh Sắc làm những công việc gì?", "options": ["Bốc thuốc và dạy học", "Dạy học", "Làm quan", "Làm ruộng"]}, {"id": 2, "q": "Cụ Nguyễn Sinh Sắc - thân phụ của Hồ Chí Minh qua đời tại đâu?", "options": ["Xã Hoà An, huyện Cao Lãnh, tỉnh Đồng Tháp", "Làng Kim Liên, tỉnh Nghệ An", "Làng Sen, tỉnh Nghệ An", "Thành phố Vinh, tỉnh Nghệ An"]}, {"id": 3, "q": "Nguyễn Sinh Cung được cha đổi tên là Nguyễn Tất Thành năm nào?", "options": ["Năm 1901", "Năm 1900", "Năm 1905", "Năm 1908"]}, {"id": 4, "q": "Nguyễn Ái Quốc gửi bản “Yêu sách của nhân dân An Nam” tới Hội nghị Vecxay vào ngày tháng năm nào?", "options": ["Ngày 18/6/1919", "Ngày 18/6/1920", "Ngày 16/7/1920", "Ngày 17/7/1920"]}, {"id": 5, "q": "Bản “Yêu sách của nhân dân An Nam” tới Hội nghị Vecxay năm 1919 được viết bởi một nhóm người An Nam yêu nước tại Pháp. Nhân vật nào sau đây không tham gia viết bản “Yêu sách của nhân dân An Nam” ?", "options": ["Trần Phú", "Luật sư Phan Văn Trường", "Nguyễn Tất Thành", "Phan Chu Trinh"]}, {"id": 6, "q": "Nguyễn Sinh Cung được cha đổi tên là Nguyễn Tất Thành năm nào?", "options": ["Năm 1901", "Năm 1890", "Năm 1892", "Năm 1905"]}, {"id": 7, "q": "Thân mẫu của Hồ Chí Minh là bà Hoàng Thị Loan, bà sinh được mấy người con?", "options": ["Bốn người con", "Năm người con", "Ba người con", "Một người con"]}, {"id": 8, "q": "Nguyễn Tất Thành đã tham dự cuộc biểu tình chống thuế của nhân dân tỉnh Thừa Thiên vào thời gian nào?", "options": ["Năm 1908", "Năm 1905", "Năm 1901", "Năm 1930"]}, {"id": 9, "q": "Nguyễn Ái Quốc đọc “Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và vấn đề thuộc địa” của V.I.Lênin vào thời gian nào?", "options": ["Tháng 7-1920", "Tháng 8-1920", "Năm 1921", "Năm 1925"]}, {"id": 10, "q": "Con đường cách mạng vô sản mà Nguyễn Ái Quốc tìm thấy gồm bao nhiêu giai đoạn?", "options": ["2 giai đoạn, từ cách mạng dân tộc dân chủ nhân dân đến cách mạng xã hội chủ nghĩa", "2 giai đoạn, từ cách mạng dân tộc dân chủ nhân dân đến cách mạng tư sản", "1 giai đoạn, cách mạng xã hội chủ nghĩa", "1 giai đoạn, cách mạng giải phóng dân tộc"]}, {"id": 11, "q": "Có bao nhiêu giai đoạn hình thành và phát triển tư tưởng Hồ Chí Minh?", "options": ["5 giai đoạn", "6 giai đoạn", "4 giai đoạn", "7 giai đoạn"]}, {"id": 12, "q": "Giai đoạn hình thành tư tưởng yêu nước và chí hướng tìm đường cứu nước mới của Hồ Chí Minh là giai đoạn nào?", "options": ["Trước 1911", "1911-1920", "1920-1930", "1930-1941"]}, {"id": 13, "q": "Giai đoạn Hồ Chí Minh hình thành tư tưởng cứu nước, giải phóng dân tộc Việt Nam theo con đường cách mạng vô sản là giai đoạn nào?", "options": ["1911-1920", "1920-1930", "1930-1941", "1941-1969"]}, {"id": 14, "q": "Giai đoạn Hồ Chí Minh hình thành những nội dung cơ bản về cách mạng Việt Nam là giai đoạn nào?", "options": ["1920-1930", "1930-1941", "1941-1969", "1969-nay"]}, {"id": 15, "q": "Giai đoạn Hồ Chí Minh vượt qua thử thách, giữ vững đường lối, phương pháp cách mạng Việt Nam đúng đắn, sáng tạo là giai đoạn nào?", "options": ["1930-1941", "1941-1969", "1911-1920", "1920-1930"]}, {"id": 16, "q": "Nguyễn Ái Quốc về Pác Bó – Cao Bằng vào ngày tháng năm nào?", "options": ["28-01-1941", "14-02-1941", "19-5-1941", "19-8-1941"]}, {"id": 17, "q": "Chủ tịch Hồ Chí Minh thành lập Hội Việt Nam cách mạng thanh niên vào năm nào?", "options": ["Năm 1925", "Năm 1924", "Năm 1923", "Năm 1922"]}, {"id": 18, "q": "Khi Chủ tịch Hồ Chí Minh thành lập Hội Việt Nam cách mạng thanh niên, Người sáng lập thêm tờ báo Thanh niên vào ngày tháng năm nào?", "options": ["21-6-1925", "21-6-1924", "19-5-1925", "19-5-1924"]}, {"id": 19, "q": "Những bài giảng của Nguyễn Ái Quốc tại lớp đào tạo, huấn luyện thanh niên Việt Nam yêu nước vào những năm 1924-1927 được xuất bản thành cuốn sách tên gì?", "options": ["Đường kách mệnh", "Con Rồng tre", "Lịch sử nước ta", "Sửa đối lối làm việc"]}, {"id": 20, "q": "Từ năm 1920 đến năm 1945, Hồ Chí Minh bị bắt vào tù mấy lần?", "options": ["2 lần", "3 lần", "1 lần", "4 lần"]}, {"id": 21, "q": "Chủ tịch Hồ Chí Minh bắt đầu viết bản Di chúc lịch sử vào thời gian nào?", "options": ["Năm 1965", "Năm 1969", "Năm 1945", "Năm 1954"]}, {"id": 22, "q": "Chủ tịch Hồ Chí Minh vĩnh biệt chúng ta vào giờ và ngày tháng năm nào?", "options": ["9 giờ 47 phút, ngày 02-9-1969", "9 giờ 47 phút, ngày 04-9-1969", "9 giờ 45 phút, ngày 02-9-1969", "9 giờ 47 phút, ngày 03-9-1969"]}, {"id": 23, "q": "Dưới sự ảnh hưởng của Chủ nghĩa Mác-Lênin, tư tưởng Hồ Chí Minh mang bản chất gì?", "options": ["Cách mạng, khoa học và nhân văn", "Dân tộc, khoa học và đại chúng", "Khoa học, cách mạng và đại chúng", "Từ bi, cách mạng và khoa học"]}, {"id": 24, "q": "Khái niệm “Tư tưởng Hồ Chí Minh” lần đầu tiên được trình bày trong văn kiện nào của Đảng Cộng sản Việt Nam?", "options": ["Văn kiện đại hội đại biểu toàn quốc lần thứ IX của Đảng Cộng sản Việt Nam", "Văn kiện đại hội đại biểu toàn quốc lần thứ VII của Đảng Cộng sản Việt Nam", "Văn kiện đại hội đại biểu toàn quốc lần thứ XI của Đảng Cộng sản Việt Nam", "Văn kiện đại hội đại biểu toàn quốc lần thứ X của Đảng Cộng sản Việt Nam"]}, {"id": 25, "q": "Khái niệm “Tư tưởng Hồ Chí Minh” (chỉnh sửa, bổ sung) được trình bày trong văn kiện nào của Đảng Cộng sản Việt Nam?", "options": ["Văn kiện đại hội đại biểu toàn quốc lần thứ XI của Đảng Cộng sản Việt Nam", "Văn kiện đại hội đại biểu toàn quốc lần thứ X của Đảng Cộng sản Việt Nam", "Văn kiện đại hội đại biểu toàn quốc lần thứ IX của Đảng Cộng sản Việt Nam", "Văn kiện đại hội đại biểu toàn quốc lần thứ VII của Đảng Cộng sản Việt Nam"]}, {"id": 26, "q": "Khi nghiên cứu môn học tư tưởng Hồ Chí Minh, nắm vững quan điểm lịch sử - cụ thể sẽ giúp chúng ta điều gì?", "options": ["nhận thức được bản chất tư tưởng Hồ Chí Minh", "nhận thức được nội dung cơ bản của tư tưởng Hồ Chí Minh", "nhận thức được nguồn gốc hình thành và phát triển tư tưởng Hồ Chí Minh", "nhận thức được những hạn chế mang tính lịch sử của tư tưởng Hồ Chí Minh"]}, {"id": 27, "q": "Trong nghiên cứu môn tư tưởng Hồ Chí Minh, việc vận dụng các phương pháp và kết hợp các phương pháp cụ thể phải căn cứ vào đâu?", "options": ["nội dung nghiên cứu", "đối tượng nghiên cứu", "đối tượng học môn tư tưởng Hồ Chí Minh", "phạm vi nghiên cứu"]}, {"id": 28, "q": "Theo Hồ Chí Minh, ưu điểm lớn nhất của chủ nghĩa Mác-Lênin là gì?", "options": ["Phương pháp làm việc biện chứng", "Từ bi, bác ái", "Sự tự tu dưỡng đạo đức cá nhân", "Đề cao tính giai cấp công nhân"]}, {"id": 29, "q": "Theo Hồ Chí Minh, ưu điểm lớn nhất của Nho giáo là gì?", "options": ["Sự tự tu dưỡng đạo đức cá nhân", "Phương pháp làm việc biện chứng", "Là học thuyết dành cho đại đa số nhân dân lao động", "Trọng dụng hiền tài"]}, {"id": 30, "q": "Theo Hồ Chí Minh, ưu điểm lớn nhất của chủ nghĩa Tam dân của Tôn Trung Sơn là gì?", "options": ["Phù hợp với hoàn cảnh thực tế ở Việt Nam", "Sự tự tu dưỡng đạo đức cá nhân", "Phương pháp làm việc biện chứng", "Là học thuyết dành cho đại đa số nhân dân lao động"]}, {"id": 31, "q": "Năm 1905, khi học tại trường tiểu học Pháp - Bản xứ (Vinh), Nguyễn Tất Thành lần đầu tiên tiếp xúc với lý tưởng gì của đại cách mạng tư sản Pháp?", "options": ["Tự do, Bình đẳng, Bác ái", "Tất cả chúng ta là anh em!", "Bốn phương vô sản đều là anh em!", "Lao động tất cả các nước, đoàn kết lại!"]}, {"id": 32, "q": "Tác phẩm nào của Hồ Chí Minh đề cập đến vấn đề đạo đức sớm nhất?", "options": ["Đường kách mệnh", "Lịch sử nước ta", "Nâng cao đạo đức cách mạng, quét sạch chủ nghĩa cá nhân", "Sửa đổi lối làm việc"]}, {"id": 33, "q": "Năm 1909 - 1910, Nguyễn Tất Thành theo cha đến huyện Bình Khê. Huyện đó thuộc tỉnh nào?", "options": ["Tỉnh Bình Định", "Tỉnh Nghệ An", "Tỉnh Thanh Hoá", "Tỉnh Bình Thuận"]}, {"id": 34, "q": "Khi sinh hoạt tại câu lạc bộ Phô-bua (Pháp), Nguyễn Ái Quốc đã được phép diễn một vở kịch do Người viết. Vở kịch đó có tên là gì?", "options": ["Con Rồng tre", "Lịch sử nước ta", "Công cuộc khai hoá giết người", "Hành hình kiểu Lin-xơ"]}, {"id": 35, "q": "Khi thực dân Pháp tiến hành hai lần khai thác thuộc địa trên đất nước An Nam, nhiều giai cấp mới đã ra đời, trong đó không có giai cấp nào sau đây?", "options": ["giai cấp nông dân", "giai cấp công nhân", "tầng lớp tiểu tư sản", "tầng lớp tư sản dân tộc"]}, {"id": 36, "q": "Trong khoảng thời gian 1910-1911, Nguyễn Tất Thành dừng chân lại ở đâu và làm nghề gì?", "options": ["Phan Thiết, dạy học", "Bình Khê, bốc thuốc", "Quy Nhơn, bốc thuốc", "Sài Gòn, dạy học"]}, {"id": 37, "q": "Ngày 18/6/1919, khi gửi đến Hội nghị Véc-xay bản Yêu sách của nhân dân An Nam và bị từ chối, Nguyễn Ái Quốc đã nhận thức ra điều gì?", "options": ["Độc lập tự do không thể cầu xin mà có được, phải đấu tranh để giành lấy, “lấy sức ta mà giải phóng cho ta”", "Thà hi sinh tất cả chứ không chịu mất nước, không chịu làm nô lệ", "Trăm điều phải có thần linh pháp quyền", "Vì lợi ích mười năm trồng cây, vì lợi ích trăm năm trồng người"]}, {"id": 38, "q": "UNESCO ra Nghị quyết công nhận Chủ tịch Hồ Chí Minh là anh hùng giải phóng dân tộc Việt Nam và nhà văn hóa kiệt xuất vào năm nào?", "options": ["Năm 1987", "Năm 1990", "Năm 1969", "Năm 1991"]}, {"id": 39, "q": "“Chúng ta thà hi sinh tất cả, chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ” (Lời kêu gọi toàn quốc kháng chiến). Câu nói này được Chủ tịch Hồ Chí Minh nói vào thời gian nào?", "options": ["19-12-1946", "19-8-1945", "02-9-1945", "07-5-1954"]}, {"id": 40, "q": "Khi bị bắt giữ ở Hồng Kông (1931-1933), Hồ Chí Minh mang theo thẻ căn cước có tên là gì?", "options": ["Tống Văn Sơ", "X.Y.Z", "Trần Lực", "Lý Thuỵ"]}, {"id": 41, "q": "Nguyễn Ái Quốc là người Việt Nam thứ mấy tham gia vào Đảng Cộng sản Pháp trong thời gian từ 12/1920 đến 6/1923?", "options": ["Duy nhất", "Thứ hai", "Thứ ba", "Thứ mười"]}, {"id": 42, "q": "Nguyễn Ái Quốc bị thực dân Anh giam giữ ở Hồng Kông trong thời gian nào?", "options": ["1931-1933", "1941-1941", "1930-1938", "1905-1908"]}, {"id": 43, "q": "Nguyễn Ái Quốc tham gia vào Đảng xã hội Pháp năm nào?", "options": ["Đầu năm 1919", "Đầu năm 1920", "Năm 1917", "Năm 1911"]}, {"id": 44, "q": "Theo giáo trình tư tưởng Hồ Chí Minh xuất bản năm 2021, khi nghiên cứu môn học tư tưởng Hồ Chí Minh, cần có bao nhiêu cơ sở phương pháp luận?", "options": ["Năm", "Sáu", "Bốn", "Bảy"]}, {"id": 45, "q": "Khẩu hiệu chiến lược “Giai cấp vô sản tất cả các nước và các dân tộc bị áp bức, đoàn kết lại” là của tác giả nào?", "options": ["V.I.Lênin", "Các Mác", "Hồ Chí Minh", "Stalin"]}, {"id": 46, "q": "Khẩu hiệu chiến lược “Vô sản tất cả các nước, đoàn kết lại” là của tác giả nào?", "options": ["Các Mác", "V.I.Lênin", "Hồ Chí Minh", "Stalin"]}, {"id": 47, "q": "Khẩu hiệu chiến lược “Lao động tất cả các nước, đoàn kết lại” là của tác giả nào?", "options": ["Hồ Chí Minh", "V.I.Lênin", "Các Mác", "Ph.Ăngghen"]}, {"id": 48, "q": "Nguyễn Ái Quốc đã tán thành Quốc tế Cộng sản (3/1919) do ai sáng lập?", "options": ["V.I.Lênin", "Các Mác", "Ph.Ăngghen", "Giô-dép Môn"]}, {"id": 49, "q": "“Tất cả các dân tộc trên thế giới đều sinh ra bình đẳng, dân tộc nào cũng có quyền sống, quyền tự do và quyền mưu cầu hạnh phúc”. Hồ Chí Minh nói câu đó trong văn kiện nào?", "options": ["Tuyên ngôn độc lập", "Di chúc", "Lịch sử nước ta", "Bản án chế độ thực dân Pháp"]}, {"id": 50, "q": "Hạt nhân cốt lõi nhất trong hệ thống tư tưởng Hồ Chí Minh là gì?", "options": ["Độc lập dân tộc gắn liền chủ nghĩa xã hội", "Lý luận gắn liền thực tiễn", "Học đi đôi với hành", "Lịch sử gắn liền logic"]}, {"id": 51, "q": "Nhân tố nào sau đây thuộc phẩm chất trí tuệ đặc sắc nhất làm điều kiện cho Nguyễn Ái Quốc trở thành một nhà tư tưởng?", "options": ["Tư duy độc lập, tự chủ, sáng tạo, đầu óc phê phán tinh tường", "Tấm lòng yêu nước nhiệt thành", "Có đạo đức cách mạng", "Có cuộc sống giản dị"]}, {"id": 52, "q": "Theo Hồ Chí Minh, lực lượng giải phóng dân tộc gồm những ai?", "options": ["Toàn dân tộc", "Công nhân và nông dân", "Công nhân, nông dân, và lao động trí óc", "Học sinh, sinh viên, tiểu tư sản, tư sản dân tộc"]}, {"id": 53, "q": "Theo Hồ Chí Minh, muốn thức tỉnh một dân tộc, trước hết phải thức tỉnh bộ phận dân cư nào?", "options": ["Thanh niên", "Nhi đồng", "Công nhân", "Nông dân"]}, {"id": 54, "q": "Hồ Chí Minh ví tuổi trẻ như mùa nào trong năm?", "options": ["Mùa xuân", "Mùa thu", "Mùa hè", "Mùa đông"]}, {"id": 55, "q": "Địa danh đầu tiên Hồ Chí Minh đặt chân đến khi mới về nước, tại cột mốc 108 trên biên giới Việt - Trung thuộc huyện nào của tỉnh nào?", "options": ["Huyện Hà Quảng, tỉnh Cao Bằng", "Huyện Trùng Khánh, tỉnh Cao Bằng", "Huyện Hạ Lang, tỉnh Cao Bằng", "Huyện Quảng Hoà, tỉnh Cao Bằng"]}, {"id": 56, "q": "Xã hội Việt Nam vào cuối thế kỷ XIX đầu thế kỷ XX có những mâu thuẫn nào?", "options": ["Mâu thuẫn giữa nông dân với địa chủ; Mâu thuẫn giữa dân tộc Việt Nam với chủ nghĩa thực dân và tay sai", "Mâu thuẫn giữa nông dân với địa chủ", "Mâu thuẫn giữa dân tộc Việt Nam với chủ nghĩa thực dân và tay sai", "Mâu thuẫn giữa giai cấp vô sản và giai cấp tư sản"]}, {"id": 57, "q": "Xã hội Việt Nam vào cuối thế kỷ XIX đầu thế kỷ XX có mâu thuẫn nào gay gắt nhất, chủ yếu nhất?", "options": ["Mâu thuẫn giữa dân tộc Việt Nam với chủ nghĩa thực dân và tay sai", "Mâu thuẫn giữa nông dân với địa chủ", "Mâu thuẫn giữa dân tộc Việt Nam với chủ nghĩa thực dân Pháp", "Mâu thuẫn giữa giai cấp vô sản và giai cấp tư sản"]}, {"id": 58, "q": "Việc tham gia sáng lập Đảng Cộng sản Pháp (12/1920) đã đánh dấu Nguyễn Ái Quốc-Hồ Chí Minh có sự chuyển biến về chất, từ chủ nghĩa yêu nước đến với điều gì?", "options": ["chủ nghĩa Lênin", "chủ nghĩa cá nhân", "chủ nghĩa vô thần", "chủ nghĩa sôvanh"]}, {"id": 59, "q": "Việc tham gia sáng lập Đảng Cộng sản Pháp (12/1920) đã đánh dấu Nguyễn Ái Quốc - Hồ Chí Minh có sự chuyển biến về chất, từ giác ngộ dân tộc đến với giác ngộ điều gì?", "options": ["giai cấp", "quốc tế", "vô sản", "công nhân"]}, {"id": 60, "q": "Việc tham gia sáng lập Đảng Cộng sản Pháp (12/1920) đã đánh dấu Nguyễn Ái Quốc - Hồ Chí Minh có sự chuyển biến về chất, từ người yêu nước trở thành người như thế nào?", "options": ["chiến sĩ cộng sản quốc tế", "người cộng sản quốc tế", "người cộng sản Việt Nam", "anh hùng giải phóng dân tộc"]}, {"id": 61, "q": "Con đường cách mạng mà Hồ Chí Minh tìm thấy cho dân tộc Việt Nam là con đường gì?", "options": ["Cách mạng vô sản", "Cách mạng tư sản", "Cách mạng dân tộc dân chủ nhân dân", "Cách mạng xã hội chủ nghĩa"]}, {"id": 62, "q": "Tác phẩm nào đã giúp Hồ Chí Minh tìm ra con đường giải phóng dân tộc Việt Nam?", "options": ["Sơ thảo lần thứ nhất những vấn đề dân tộc và thuộc địa (V.I.Lênin)", "Tuyên ngôn của Đảng Cộng sản (Các Mác)", "Nguồn gốc của gia đình, chế độ tư hữu và nhà nước (Ph.Ăngghen)", "Thà ít mà tốt (V.I.Lênin)"]}, {"id": 63, "q": "Thực chất vấn đề dân tộc trong tư tưởng Hồ Chí Minh là gì?", "options": ["Cuộc đấu tranh giải phóng của dân tộc thuộc địa, chống chủ nghĩa thực dân, đế quốc để xây dựng nhà nước độc lập", "Cuộc đấu tranh giải phóng của dân tộc thuộc địa, chống phong kiến để xây dựng nhà nước độc lập", "Cuộc đấu tranh giải phóng của dân tộc thuộc địa ở Đông Dương, chống phong kiến để xây dựng nhà nước độc lập", "Cuộc đấu tranh giải phóng của dân tộc thuộc địa, chống tay sai để xây dựng nhà nước độc lập"]}, {"id": 64, "q": "Khi nghiên cứu về cách Tháng Mười Nga (1917), Nguyễn Ái Quốc đã xác định đó là cuộc cách mạng như thế nào?", "options": ["Cách mạng triệt để", "Cách mạng tư sản", "Cách mạng chưa triệt để", "Cách mạng văn hoá"]}, {"id": 65, "q": "Trong tư tưởng Hồ Chí Minh, tư tưởng bạo lực cách mạng luôn thống nhất với yếu tố nào?", "options": ["Hoà bình và Nhân đạo", "Hoà Bình và Bạo lực", "Hoà Bình và Chiến tranh", "Hoà bình và Cách mạng"]}, {"id": 66, "q": "Theo HCM, khát vọng lớn nhất của dân tộc thuộc địa là gì?", "options": ["Độc lập, tự do", "Giàu có, thịnh vượng", "Việc làm", "Sát nhập lãnh thổ với một nước thuộc địa khác"]}, {"id": 67, "q": "Theo Hồ Chí Minh, trong thời kỳ quá độ tồn tại mấy hình thức sở hữu về kinh tế?", "options": ["Bốn", "Năm", "Ba", "Hai"]}, {"id": 68, "q": "Theo Hồ Chí Minh, trong thời kỳ quá độ tồn tại mấy thành phần kinh tế?", "options": ["Năm", "Bốn", "Ba", "Hai"]}, {"id": 69, "q": "Theo Hồ Chí Minh, có mấy loại hình quá độ lên chủ nghĩa xã hội?", "options": ["Hai", "Một", "Ba", "Bốn"]}, {"id": 70, "q": "Nói về đặc trưng bản chất của chủ nghĩa xã hội, Hồ Chí Minh nêu lên mấy đặc trưng?", "options": ["Bốn", "Năm", "Sáu", "Tám"]}, {"id": 71, "q": "Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên chủ nghĩa xã hội năm 1991 nêu lên mấy đặc trưng bản chất về chủ nghĩa xã hội?", "options": ["6 đặc trưng", "8 đặc trưng", "4 đặc trưng", "7 đặc trưng"]}, {"id": 72, "q": "Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên chủ nghĩa xã hội năm 2011 nêu lên mấy đặc trưng bản chất về chủ nghĩa xã hội?", "options": ["8 đặc trưng", "6 đặc trưng", "4 đặc trưng", "7 đặc trưng"]}, {"id": 73, "q": "Đại hội đại biểu toàn quốc lần thứ X của Đảng Cộng sản Việt Nam (năm 2006) nêu lên mấy đặc trưng về chủ nghĩa xã hội?", "options": ["8 đặc trưng", "6 đặc trưng", "4 đặc trưng", "7 đặc trưng"]}, {"id": 74, "q": "Đại hội đại biểu toàn quốc lần thứ XI của Đảng Cộng sản Việt Nam ( năm 2011) nêu lên mấy đặc trưng về chủ nghĩa xã hội?", "options": ["8 đặc trưng", "6 đặc trưng", "4 đặc trưng", "7 đặc trưng"]}, {"id": 75, "q": "Theo Hồ Chí Minh, động lực quyết định nhất của chủ nghĩa xã hội là gì?", "options": ["Con người", "Kinh tế", "Chính trị", "Quốc phòng an ninh"]}, {"id": 76, "q": "Theo Hồ Chí Minh, muốn xây dựng chủ nghĩa xã hội trước hết cần có cái gì?", "options": ["Con người xã hội chủ nghĩa", "Sự giúp đỡ của các nước trong phe xã hội chủ nghĩa", "Sự giúp đỡ của các nước tiến bộ", "Thành tựu khoa học công nghệ"]}, {"id": 77, "q": "Theo Hồ Chí Minh, chủ nghĩa cộng sản thích ứng ở đâu dễ hơn?", "options": ["Châu Á", "Châu Âu", "Châu Phi", "Châu Mỹ"]}, {"id": 78, "q": "Theo Hồ Chí Minh, chủ nghĩa xã hội là gì?", "options": ["Chủ nghĩa xã hội là một xã hội dân giàu, nước mạnh, dân chủ, công bằng, đạo đức và văn minh, một xã hội ưu việt nhất", "Chủ nghĩa xã hội là một xã hội dân giàu, nước mạnh, công bằng, dân chủ và văn minh, một xã hội ưu việt nhất", "Chủ nghĩa xã hội là một xã hội dân giàu, tôn trọng ý kiến của người dân, không phân biệt thành phần, gái trai, giàu nghèo", "Chủ nghĩa xã hội là một xã hội do nhân dân làm chủ, không phân biệt thành phần, gái trai, giàu nghèo"]}, {"id": 79, "q": "Theo Hồ Chí Minh, lực lượng xây dựng chủ nghĩa xã hội là ai?", "options": ["Toàn dân tộc", "Toàn Đảng", "Toàn quân", "Thanh niên"]}, {"id": 80, "q": "Điền vào chỗ trống để hoàn chỉnh câu: \"Làm cách mệnh rồi thì quyền giao cho […...] chớ để trong tay bọn ít người\" (Hồ Chí Minh)", "options": ["số đông người", "tiểu tư sản", "giai cấp công nhân", "tầng lớp quý tộc"]}, {"id": 81, "q": "Nét độc đáo trong phong cách tư duy biện chứng của Hồ Chí Minh là ở chỗ bên cạnh việc chỉ ra các nguồn động lực phát triển của chủ nghĩa xã hội, Người còn cảnh báo và ngăn ngừa nhiều trở lực. Trong số những trở lực đó, trở lực nào là nguy hiểm nhất?", "options": ["Chủ nghĩa cá nhân", "Tham ô, lãng phí, quan liêu", "Chia rẽ, bè phái, mất đoàn kết, vô kỷ luật", "Chủ quan, bảo thủ, giáo điều, lười biếng, không chịu học tập cái mới"]}, {"id": 82, "q": "Theo Hồ Chí Minh, đặc điểm lớn nhất của nước ta khi bước vào thời kỳ quá độ là gì?", "options": ["Từ một nước nông nghiệp lạc hậu tiến lên chủ nghĩa xã hội không phải kinh qua giai đoạn phát triển tư bản chủ nghĩa", "Từ một nước nông nghiệp lạc hậu tiến lên chủ nghĩa xã hội, tiến hành công nghiệp hoá và áp dụng khoa học - kỹ thuật", "Từ một nước nông nghiệp lạc hậu tiến lên chủ nghĩa xã hội, tiến hành công nghiệp hoá kết hợp hiện đại hoá", "Từ một nước công nghiệp lạc hậu tiến lên chủ nghĩa xã hội, tiến hành hiện đại hoá"]}, {"id": 83, "q": "Theo Hồ Chí Minh, thực chất của thời kỳ quá độ lên chủ nghĩa xã hội ở Việt Nam là gì?", "options": ["Biến nền sản xuất nhỏ, lạc hậu thành nền sản xuất lớn, hiện đại", "Biến nền sản xuất đơn giản thành kinh tế thị trường", "Biến phân phối sản phẩm từ đơn giản đến công bằng", "Biến nhà máy, xí nghiệp quy mô nhỏ, thành nhà máy, xí nghiệp quy mô lớn"]}, {"id": 84, "q": "Theo Chủ tịch Hồ Chí Minh, khi trượt ra khỏi mục tiêu cao nhất của chủ nghĩa xã hội, thì chủ nghĩa xã hội khi đó được gọi là gì?", "options": ["chủ nghĩa xã hội giả hiệu", "chủ nghĩa xã hội không tưởng", "chủ nghĩa xã hội khoa học", "chủ nghĩa xã hội hiện thực"]}, {"id": 85, "q": "Theo Chủ tịch Hồ Chí Minh, chế độ chính trị của chủ nghĩa xã hội chỉ được đảm bảo và đứng vững trên cơ sở nào?", "options": ["Sự lãnh đạo của Đảng Cộng sản Việt Nam", "Nâng cao vai trò quản lý của Nhà nước", "Phát huy sức mạnh của nhân dân", "Cán bộ, đảng viên có đức có tài"]}, {"id": 86, "q": "Chủ tịch Hồ Chí Minh nói: “(….) và (….) là hai chân của nền kinh tế nước nhà”. Hãy điền từ vào chỗ trống?", "options": ["Công nghiệp và nông nghiệp", "Công nghiệp và dịch vụ", "Công nghiệp và công nghệ", "Nông nghiệp và công nghệ"]}, {"id": 87, "q": "Chủ tịch Hồ Chí Minh quan niệm, trong thời kỳ xây dựng chủ nghĩa xã hội, một người có tài và đức thì phải có phẩm chất chính trị, trình độ học vấn, chuyên môn và nghiệp vụ gắn liền với nhau, trong đó chính trị là tinh thần, còn chuyên môn là gì?", "options": ["Thể xác", "Tâm hồn", "Cốt lõi", "Nền tảng"]}, {"id": 88, "q": "Để đi lên chủ nghĩa xã hội, Chủ tịch Hồ Chí Minh nêu ra một hệ động lực, trong đó hạt nhân là yếu tố nào?", "options": ["Sự lãnh đạo của Đảng Cộng sản Việt Nam", "Nâng cao vai trò quản lý của Nhà nước", "Phát huy sức mạnh của nhân dân", "Cán bộ, đảng viên có đức có tài"]}, {"id": 89, "q": "Theo Chủ tịch Hồ Chí Minh, khi xem xét dưới góc độ là động lực thì yếu tố nào quyết định nhất sự thành bại của chủ nghĩa xã hội?", "options": ["Con người xã hội chủ nghĩa", "Sự gắn liền giữa kinh tế và chính trị", "Sự áp dụng thành tựu khoa học công nghệ vào công nghiệp hoá", "Văn hoá xã hội chủ nghĩa"]}, {"id": 90, "q": "Theo Chủ tịch Hồ Chí Minh, trong thời kỳ quá độ lên chủ nghĩa xã hội, cần thực hiện những nhiệm vụ gì?", "options": ["Vừa xây dựng vừa cải tạo, lấy xây dựng làm trọng tâm", "Vừa xây dựng vừa cải tạo, lấy cải tạo làm trọng tâm", "Xây dựng nhiều tiền đề mới", "Cải tạo tất cả cái cũ của xã hội trước đó"]}, {"id": 91, "q": "Ở nước ta, ai là người đầu tiên chủ trương phát triển cơ cấu kinh tế nhiều thành phần trong suốt thời kỳ quá độ lên chủ nghĩa xã hội?", "options": ["Chủ tịch Hồ Chí Minh", "Đại tướng Võ Nguyên Giáp", "Thủ tướng Phạm Văn Đồng", "Tổng Bí thư Nguyễn Phú Trọng"]}, {"id": 92, "q": "Về nội dung kinh tế, Chủ tịch Hồ Chí Minh khuyến khích và giúp đỡ những nhà tư sản công thương đi theo chủ nghĩa xã hội bằng hình thức kinh tế nào?", "options": ["Tư bản nhà nước", "Tư bản tư nhân", "Tư bản độc quyền", "Hợp tác xã"]}, {"id": 93, "q": "Theo Hồ Chí Minh, trở lực nguy hiểm nhất trong quá trình xây dựng chủ nghĩa xã hội là gì?", "options": ["Chủ nghĩa cá nhân", "Chủ nghĩa sôvanh", "Chủ nghĩa cơ hội", "Chủ nghĩa xét lại"]}, {"id": 94, "q": "Trong thời kỳ quá độ lên chủ nghĩa xã hội, về lĩnh vực văn hóa – xã hội, Chủ tịch Hồ Chí Minh nhấn mạnh vấn đề gì?", "options": ["Dân tộc, khoa học, đại chúng", "Cách mạng, khoa học, nhân văn", "Dân tộc, đại chúng, tiên tiến", "Cách mạng, khoa học, dân tộc"]}, {"id": 95, "q": "Trong thời đại Hồ Chí Minh, xây dựng chủ nghĩa xã hội có phải là một hiện tượng phổ biến mang tính quốc tế hay không?", "options": ["Có", "Không", "Không có câu trả lời", "Chưa xác định được"]}, {"id": 96, "q": "Trong thời đại Hồ Chí Minh, xây dựng chủ nghĩa xã hội là một hiện tượng phổ biến mang tính chất gì?", "options": ["quốc tế", "địa phương", "quốc gia", "trung ương"]}, {"id": 97, "q": "Theo Hồ Chí Minh, khi xác định bước đi và biện pháp đi lên chủ nghĩa xã hội, phải xuất phát từ đâu?", "options": ["Điều kiện thực tế khách quan của đất nước", "Ý chí của người đứng đầu bộ máy nhà nước", "Sự tác động bên ngoài của phe xã hội chủ nghĩa", "Sự tác động bên ngoài của các nước tiến bộ"]}, {"id": 98, "q": "Theo Hồ Chí Minh, “tiến nhanh, tiến mạnh, tiến vững chắc lên chủ nghĩa xã hội” có nghĩa là gì?", "options": ["phải làm vững chắc từng bước, phù hợp với thực tế; không làm bừa, làm ẩu, không đốt cháy giai đoạn, không chủ quan duy ý chí", "đi thật nhanh, tiến thật vững", "phát triển nhanh, toàn diện, dựa vào thực tế đất nước", "dùng mọi biện pháp để đạt được chủ nghĩa xã hội nhanh chóng"]}, {"id": 99, "q": "Khi đi lên chủ nghĩa xã hội, theo Hồ Chí Minh “con đường phải đi của chúng ta” và cũng là nhiệm vụ trọng tâm của thời kỳ quá độ là gì?", "options": ["Công nghiệp hoá xã hội chủ nghĩa", "Tiến hành công nghiệp nặng", "Phát triển nền nông nghiệp toàn diện", "Gắn công nghiệp và nông nghiệp"]}, {"id": 100, "q": "Theo Hồ Chí Minh, sự nghiệp xây dựng chủ nghĩa xã hội là sự nghiệp của ai?", "options": ["Toàn dân", "Công nhân, nông dân", "Trí thức", "Tiểu tư sản"]}, {"id": 101, "q": "Chủ tịch Hồ Chí Minh đã tiếp thu những tiền đề lý luận nào của các nhà kinh điển chủ nghĩa Mác-Lênin để xây dựng những quan điểm về chủ nghĩa xã hội ở Việt Nam?", "options": ["Lý luận cách mạng không ngừng; Học thuyết hình thái kinh tế - xã hội", "Học thuyết giá trị thặng dư", "Học thuyết hình thái kinh tế - xã hội", "Các mạng vô sản"]}, {"id": 102, "q": "Các Mác dự báo chủ nghĩa xã hội sẽ nổ ra đầu tiên ở đâu ?", "options": ["Nước Anh", "Nước Pháp", "Nước Đức", "Nước Nga"]}, {"id": 103, "q": "Chủ tịch Hồ Chí Minh tiếp cận chủ nghĩa xã hội từ những phương diện nào?", "options": ["Từ yêu cầu giải phóng dân tộc, từ đạo đức và từ văn hoá", "Từ chủ nghĩa Mác-Lênin", "Từ phong trào cộng sản và công nhân quốc tế", "Từ phong trào yêu nước"]}, {"id": 104, "q": "Khi đề cập đến việc thực hiện chế độ sở hữu xã hội về tư liệu sản xuất, và thực hiện nguyên tắc phân phối theo lao động, để không còn áp bức, bóc lột, bất công, Chủ tịch Hồ Chí Minh nêu ra nguyên tắc gì?", "options": ["Công bằng, bình đẳng", "Nhân đạo trong phân phối sản phẩm", "Trả lương cao cho công nhân", "Chia cổ phần cho công nhân"]}, {"id": 105, "q": "Theo Chủ tịch Hồ Chí Minh, muốn có nền kinh tế xã hội chủ nghĩa phát triển cao, phải gắn liền với yếu tố nào?", "options": ["khoa học - kỹ thuật", "đạo đức của mỗi người", "năng lực của cá nhân", "ý chí của tập thể"]}, {"id": 106, "q": "Mục tiêu tổng quát của chủ nghĩa xã hội theo quan điểm Chủ tịch Hồ Chí Minh là gì?", "options": ["Độc lập, tự do, hạnh phúc", "Phát triển bền vững", "Ứng dụng khoa học – kỹ thuật vào kinh tế", "Phát triển dịch vụ"]}, {"id": 107, "q": "Chủ tịch Hồ Chí Minh quan niệm, mục tiêu cao nhất của chủ nghĩa xã hội là gì?", "options": ["Nâng cao đời sống người dân", "Nâng cao đời sống cán bộ, đảng viên", "Nâng cao giá trị thặng dư", "Nâng cao giá trị riêng của mỗi cá nhân"]}, {"id": 108, "q": "Chủ tịch Hồ Chí Minh nói, cách mạng trước hết phải có cái gì?", "options": ["Đảng cách mạng", "Khoa học công nghệ", "Con người xã hội chủ nghĩa", "Đội quân cách mạng"]}, {"id": 109, "q": "Đảng Cộng sản Việt Nam hoạt động theo mấy nguyên tắc sinh hoạt đảng kiểu mới của giai cấp vô sản?", "options": ["8 nguyên tắc", "6 nguyên tắc", "7 nguyên tắc", "5 nguyên tắc"]}, {"id": 110, "q": "Chủ tịch Hồ Chí Minh nhận định, trước khi có Đảng, cách mạng Việt Nam như thế nào?", "options": ["Như đi trong đêm tối ko có đường ra", "Thắng lợi to lớn", "Là một bộ phận của cách mạng vô sản trên thế giới", "Chắc chắn sẽ giành thắng lợi"]}, {"id": 111, "q": "Trong những nguyên tắc sinh hoạt đảng, nguyên tắc nào là cơ bản nhất?", "options": ["Tập trung, dân chủ", "Tự phê bình và phê bình", "Tập thể lãnh đạo, cá nhân phụ trách", "Đoàn kết, thống nhất trong Đảng"]}, {"id": 112, "q": "Trong những nguyên tắc sinh hoạt đảng, nguyên tắc nào làm cho cái tốt nảy nở như hoa mùa Xuân, làm cho phần xấu dần dần mất đi?", "options": ["Tự phê bình và phê bình", "Tập trung, dân chủ", "Tập thể lãnh đạo, cá nhân phụ trách", "Đoàn kết, thống nhất trong Đảng"]}, {"id": 113, "q": "Trong những nguyên tắc sinh hoạt đảng, nguyên tắc nào làm cho Đảng có sức mạnh to lớn?", "options": ["Kỷ luật, nghiêm minh, tự giác", "Tập thể lãnh đạo, cá nhân phụ trách", "Đoàn kết, thống nhất trong Đảng", "Tập trung, dân chủ"]}, {"id": 114, "q": "Hội nghị hợp nhất thành lập Đảng Cộng sản Việt Nam đã thông qua nhiều văn kiện, trong đó không có văn kiện nào?", "options": ["Những điều đảng viên không được làm", "Chương trình vắn tắt và Điều lệ vắn tắt", "Sách lược vắn tắt", "Chính cương vắn tắt"]}, {"id": 115, "q": "Đảng Cộng sản Việt Nam ra đời là kết quả từ sự kết hợp của những yếu tố nào?", "options": ["Chủ nghĩa Mác-Lênin, phong trào công nhân và phong trào yêu nước", "Chủ nghĩa Mác và phong trào công nhân", "Chủ nghĩa Lênin và phong trào công nhân", "Chủ nghĩa Mác-Lênin và phong trào yêu nước"]}, {"id": 116, "q": "Đặc điểm nào sau đây không nói về sự ra đời của giai cấp công nhân Việt Nam đầu thế kỷ XX ?", "options": ["Có số lượng đông đảo", "gắn liền với quá trình khai thác thuộc địa lần thứ 1 của thực dân Pháp", "xuất thân từ giai cấp nông dân, có mối quan hệ chặt chẽ và trực tiếp với giai cấp nông dân", "bị phong kiến, đế quốc áp bức, bóc lột"]}, {"id": 117, "q": "Luận điểm: “Đảng muốn vững thì phải có chủ nghĩa làm cốt, trong đảng ai cũng phải hiểu, ai cũng làm theo chủ nghĩa ấy. Đảng mà không có chủ nghĩa cũng như người không có trí khôn, tàu không có bàn chỉ nam” được trích từ tác phẩm nào của Hồ Chí Minh?", "options": ["Đường kách mệnh", "Di chúc", "Cần, Kiệm, Liêm, Chính", "Sửa đổi lối làm việc"]}, {"id": 118, "q": "Cụm từ “Đảng ta là một Đảng cầm quyền” được Hồ Chí Minh đề cập trong tác phẩm nào?", "options": ["Di chúc", "Sửa đổi lối làm việc", "Cần, Kiệm, Liêm, Chính", "Đường kách mệnh"]}, {"id": 119, "q": "Luận điểm: “Phải giữ gìn Đảng ta thật trong sạch, phải xứng đáng là người lãnh đạo, là người đầy tớ thật trung thành của nhân dân” được trích từ tác phẩm nào của Hồ Chí Minh?", "options": ["Di chúc", "Sửa đổi lối làm việc", "Cần, Kiệm, Liêm, Chính", "Đường kách mệnh"]}, {"id": 120, "q": "Luận điểm: “Cách mệnh trước hết phải có cái gì? Trước hết phải có đảng cách mệnh, để trong thì vận động và tổ chức dân chúng, ngoài thì liên lạc với dân tộc bị áp bức và vô sản giai cấp ở mọi nơi. Đảng có vững thì cách mệnh mới thành công, cũng như người cầm lái có vững thuyền mới chạy” được trích từ tác phẩm nào của Hồ Chí Minh?", "options": ["Đường kách mệnh", "Di chúc", "Cần, Kiệm, Liêm, Chính", "Sửa đổi lối làm việc"]}, {"id": 121, "q": "Chọn từ thích hợp điền vào chỗ trống: “Một dân tộc, mỗi đảng và mỗi con người, ngày hôm qua là vĩ đại, có sức hấp dẫn lớn, không nhất định hôm nay và ngày mai vẫn được mọi người yêu mến và ca ngợi, nếu lòng dạ không trong sáng nữa, nếu sa vào […….] ”", "options": ["chủ nghĩa cá nhân", "chủ nghĩa sô-vanh", "chủ nghĩa xét lại", "chủ nghĩa cơ hội"]}, {"id": 122, "q": "Theo Hồ Chí Minh, học không chỉ để lấy bằng cấp, mà còn để làm gì?", "options": ["Học để làm việc, làm người, làm cán bộ", "Học để làm quan", "Học để có lương cao", "Học để thăng tiến"]}, {"id": 123, "q": "Theo Hồ Chí Minh, chủ nghĩa cá nhân là chỉ muốn “mọi người vì mình” mà không biết “mình vì mọi người”, là thứ [......], còn nguy hiểm hơn cả giặc ngoại xâm, là một trở ngại lớn trong xây dựng chủ nghĩa xã hội. Tìm từ thích hợp điền vào chỗ trống?", "options": ["vi trùng độc hại", "vi rút độc hại", "căn bệnh xấu xa", "căn bệnh ung thư"]}, {"id": 124, "q": "Hồ Chí Minh đề cập đạo đức trong những quan hệ nào của con người?", "options": ["Đối với mình, đối với người, đối với việc", "Đối với tổ chức, đoàn thể, cơ quan", "Đối với cá nhân, đối với tập thể", "Đối với nhân loại"]}, {"id": 125, "q": "Muốn có đạo đức cách mạng, theo Chủ tịch Hồ Chí Minh, người Việt Nam phải thực hiện theo nhiều nguyên tắc, trong đó không có nguyên tắc nào dưới đây?", "options": ["Đề cao lợi ích cá nhân lên trên lợi ích tập thể", "Nói đi đôi với làm, nêu gương về đạo đức", "Xây đi đôi với chống", "Phải tu dưỡng đạo đức tu dưỡng suốt đời"]}, {"id": 126, "q": "Phẩm chất đạo đức nào của người Việt Nam không được Hồ Chí Minh nhắc đến?", "options": ["Trung với vua, hiếu với cha mẹ", "Có tinh thần quốc tế trong sáng", "Cần, Kiệm, Liêm, Chính, Chí công vô tư", "Yêu thương con người, sống có tình có nghĩa"]}, {"id": 127, "q": "Theo Hồ Chí Minh, chữ Chính cần đặt trong ba mối quan hệ nào?", "options": ["Đối với mình, đối với người, đối với việc", "Đối với tổ chức, đoàn thể, cơ quan", "Đối với cá nhân, đối với tập thể", "Đối với nhân loại"]}, {"id": 128, "q": "Chủ tịch Hồ Chí Minh có bao nhiêu tên gọi và bút danh?", "options": ["Hiện nay, có 174 tên gọi và bút danh", "Hiện nay, có 170 tên gọi và bút danh", "Hiện nay, có 154 tên gọi và bút danh", "Hiện nay, có 164 tên gọi và bút danh"]}, {"id": 129, "q": "Theo Chủ tịch Hồ Chí Minh, những căn bệnh nào sau đây sẽ gây mất đoàn kết, gây rối cho công tác ?", "options": ["Tư túng, chia rẽ, kiêu ngạo", "Lãng phí, quan liêu", "Chủ nghĩa cá nhân", "Đặc quyền, đặc lợi"]}, {"id": 130, "q": "Chủ tịch Hồ Chí Minh coi tham ô, lãng phí, quan liêu là loại giặc gì ?", "options": ["Giặc “nội xâm”", "Giặc ngoại xâm", "Giặc tư sản", "Giặc thực dân"]}];
-    const STORAGE_KEY = "tthcm_quiz_v1";
+    const DATA = {"bank130": [{"id": 1, "num": 1, "bank": "130", "q": "Sinh thời, khi ở miền Nam, cụ Nguyễn Sinh Sắc làm những công việc gì?", "options": ["Bốc thuốc và dạy học", "Dạy học", "Làm quan", "Làm ruộng"], "uid": "b130_1"}, {"id": 2, "num": 2, "bank": "130", "q": "Cụ Nguyễn Sinh Sắc - thân phụ của Hồ Chí Minh qua đời tại đâu?", "options": ["Xã Hoà An, huyện Cao Lãnh, tỉnh Đồng Tháp", "Làng Kim Liên, tỉnh Nghệ An", "Làng Sen, tỉnh Nghệ An", "Thành phố Vinh, tỉnh Nghệ An"], "uid": "b130_2"}, {"id": 3, "num": 3, "bank": "130", "q": "Nguyễn Sinh Cung được cha đổi tên là Nguyễn Tất Thành năm nào?", "options": ["Năm 1901", "Năm 1900", "Năm 1905", "Năm 1908"], "uid": "b130_3"}, {"id": 4, "num": 4, "bank": "130", "q": "Nguyễn Ái Quốc gửi bản “Yêu sách của nhân dân An Nam” tới Hội nghị Vecxay vào ngày tháng năm nào?", "options": ["Ngày 18/6/1919", "Ngày 18/6/1920", "Ngày 16/7/1920", "Ngày 17/7/1920"], "uid": "b130_4"}, {"id": 5, "num": 5, "bank": "130", "q": "Bản “Yêu sách của nhân dân An Nam” tới Hội nghị Vecxay năm 1919 được viết bởi một nhóm người An Nam yêu nước tại Pháp. Nhân vật nào sau đây không tham gia viết bản “Yêu sách của nhân dân An Nam” ?", "options": ["Trần Phú", "Luật sư Phan Văn Trường", "Nguyễn Tất Thành", "Phan Chu Trinh"], "uid": "b130_5"}, {"id": 6, "num": 6, "bank": "130", "q": "Nguyễn Sinh Cung được cha đổi tên là Nguyễn Tất Thành năm nào?", "options": ["Năm 1901", "Năm 1890", "Năm 1892", "Năm 1905"], "uid": "b130_6"}, {"id": 7, "num": 7, "bank": "130", "q": "Thân mẫu của Hồ Chí Minh là bà Hoàng Thị Loan, bà sinh được mấy người con?", "options": ["Bốn người con", "Năm người con", "Ba người con", "Một người con"], "uid": "b130_7"}, {"id": 8, "num": 8, "bank": "130", "q": "Nguyễn Tất Thành đã tham dự cuộc biểu tình chống thuế của nhân dân tỉnh Thừa Thiên vào thời gian nào?", "options": ["Năm 1908", "Năm 1905", "Năm 1901", "Năm 1930"], "uid": "b130_8"}, {"id": 9, "num": 9, "bank": "130", "q": "Nguyễn Ái Quốc đọc “Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và vấn đề thuộc địa” của V.I.Lênin vào thời gian nào?", "options": ["Tháng 7-1920", "Tháng 8-1920", "Năm 1921", "Năm 1925"], "uid": "b130_9"}, {"id": 10, "num": 10, "bank": "130", "q": "Con đường cách mạng vô sản mà Nguyễn Ái Quốc tìm thấy gồm bao nhiêu giai đoạn?", "options": ["2 giai đoạn, từ cách mạng dân tộc dân chủ nhân dân đến cách mạng xã hội chủ nghĩa", "2 giai đoạn, từ cách mạng dân tộc dân chủ nhân dân đến cách mạng tư sản", "1 giai đoạn, cách mạng xã hội chủ nghĩa", "1 giai đoạn, cách mạng giải phóng dân tộc"], "uid": "b130_10"}, {"id": 11, "num": 11, "bank": "130", "q": "Có bao nhiêu giai đoạn hình thành và phát triển tư tưởng Hồ Chí Minh?", "options": ["5 giai đoạn", "6 giai đoạn", "4 giai đoạn", "7 giai đoạn"], "uid": "b130_11"}, {"id": 12, "num": 12, "bank": "130", "q": "Giai đoạn hình thành tư tưởng yêu nước và chí hướng tìm đường cứu nước mới của Hồ Chí Minh là giai đoạn nào?", "options": ["Trước 1911", "1911-1920", "1920-1930", "1930-1941"], "uid": "b130_12"}, {"id": 13, "num": 13, "bank": "130", "q": "Giai đoạn Hồ Chí Minh hình thành tư tưởng cứu nước, giải phóng dân tộc Việt Nam theo con đường cách mạng vô sản là giai đoạn nào?", "options": ["1911-1920", "1920-1930", "1930-1941", "1941-1969"], "uid": "b130_13"}, {"id": 14, "num": 14, "bank": "130", "q": "Giai đoạn Hồ Chí Minh hình thành những nội dung cơ bản về cách mạng Việt Nam là giai đoạn nào?", "options": ["1920-1930", "1930-1941", "1941-1969", "1969-nay"], "uid": "b130_14"}, {"id": 15, "num": 15, "bank": "130", "q": "Giai đoạn Hồ Chí Minh vượt qua thử thách, giữ vững đường lối, phương pháp cách mạng Việt Nam đúng đắn, sáng tạo là giai đoạn nào?", "options": ["1930-1941", "1941-1969", "1911-1920", "1920-1930"], "uid": "b130_15"}, {"id": 16, "num": 16, "bank": "130", "q": "Nguyễn Ái Quốc về Pác Bó – Cao Bằng vào ngày tháng năm nào?", "options": ["28-01-1941", "14-02-1941", "19-5-1941", "19-8-1941"], "uid": "b130_16"}, {"id": 17, "num": 17, "bank": "130", "q": "Chủ tịch Hồ Chí Minh thành lập Hội Việt Nam cách mạng thanh niên vào năm nào?", "options": ["Năm 1925", "Năm 1924", "Năm 1923", "Năm 1922"], "uid": "b130_17"}, {"id": 18, "num": 18, "bank": "130", "q": "Khi Chủ tịch Hồ Chí Minh thành lập Hội Việt Nam cách mạng thanh niên, Người sáng lập thêm tờ báo Thanh niên vào ngày tháng năm nào?", "options": ["21-6-1925", "21-6-1924", "19-5-1925", "19-5-1924"], "uid": "b130_18"}, {"id": 19, "num": 19, "bank": "130", "q": "Những bài giảng của Nguyễn Ái Quốc tại lớp đào tạo, huấn luyện thanh niên Việt Nam yêu nước vào những năm 1924-1927 được xuất bản thành cuốn sách tên gì?", "options": ["Đường kách mệnh", "Con Rồng tre", "Lịch sử nước ta", "Sửa đối lối làm việc"], "uid": "b130_19"}, {"id": 20, "num": 20, "bank": "130", "q": "Từ năm 1920 đến năm 1945, Hồ Chí Minh bị bắt vào tù mấy lần?", "options": ["2 lần", "3 lần", "1 lần", "4 lần"], "uid": "b130_20"}, {"id": 21, "num": 21, "bank": "130", "q": "Chủ tịch Hồ Chí Minh bắt đầu viết bản Di chúc lịch sử vào thời gian nào?", "options": ["Năm 1965", "Năm 1969", "Năm 1945", "Năm 1954"], "uid": "b130_21"}, {"id": 22, "num": 22, "bank": "130", "q": "Chủ tịch Hồ Chí Minh vĩnh biệt chúng ta vào giờ và ngày tháng năm nào?", "options": ["9 giờ 47 phút, ngày 02-9-1969", "9 giờ 47 phút, ngày 04-9-1969", "9 giờ 45 phút, ngày 02-9-1969", "9 giờ 47 phút, ngày 03-9-1969"], "uid": "b130_22"}, {"id": 23, "num": 23, "bank": "130", "q": "Dưới sự ảnh hưởng của Chủ nghĩa Mác-Lênin, tư tưởng Hồ Chí Minh mang bản chất gì?", "options": ["Cách mạng, khoa học và nhân văn", "Dân tộc, khoa học và đại chúng", "Khoa học, cách mạng và đại chúng", "Từ bi, cách mạng và khoa học"], "uid": "b130_23"}, {"id": 24, "num": 24, "bank": "130", "q": "Khái niệm “Tư tưởng Hồ Chí Minh” lần đầu tiên được trình bày trong văn kiện nào của Đảng Cộng sản Việt Nam?", "options": ["Văn kiện đại hội đại biểu toàn quốc lần thứ VII của Đảng Cộng sản Việt Nam", "Văn kiện đại hội đại biểu toàn quốc lần thứ IX của Đảng Cộng sản Việt Nam", "Văn kiện đại hội đại biểu toàn quốc lần thứ XI của Đảng Cộng sản Việt Nam", "Văn kiện đại hội đại biểu toàn quốc lần thứ X của Đảng Cộng sản Việt Nam"], "uid": "b130_24"}, {"id": 25, "num": 25, "bank": "130", "q": "Khái niệm “Tư tưởng Hồ Chí Minh” (chỉnh sửa, bổ sung) được trình bày trong văn kiện nào của Đảng Cộng sản Việt Nam?", "options": ["Văn kiện đại hội đại biểu toàn quốc lần thứ XI của Đảng Cộng sản Việt Nam", "Văn kiện đại hội đại biểu toàn quốc lần thứ X của Đảng Cộng sản Việt Nam", "Văn kiện đại hội đại biểu toàn quốc lần thứ IX của Đảng Cộng sản Việt Nam", "Văn kiện đại hội đại biểu toàn quốc lần thứ VII của Đảng Cộng sản Việt Nam"], "uid": "b130_25"}, {"id": 26, "num": 26, "bank": "130", "q": "Khi nghiên cứu môn học tư tưởng Hồ Chí Minh, nắm vững quan điểm lịch sử - cụ thể sẽ giúp chúng ta điều gì?", "options": ["nhận thức được bản chất tư tưởng Hồ Chí Minh", "nhận thức được nội dung cơ bản của tư tưởng Hồ Chí Minh", "nhận thức được nguồn gốc hình thành và phát triển tư tưởng Hồ Chí Minh", "nhận thức được những hạn chế mang tính lịch sử của tư tưởng Hồ Chí Minh"], "uid": "b130_26"}, {"id": 27, "num": 27, "bank": "130", "q": "Trong nghiên cứu môn tư tưởng Hồ Chí Minh, việc vận dụng các phương pháp và kết hợp các phương pháp cụ thể phải căn cứ vào đâu?", "options": ["nội dung nghiên cứu", "đối tượng nghiên cứu", "đối tượng học môn tư tưởng Hồ Chí Minh", "phạm vi nghiên cứu"], "uid": "b130_27"}, {"id": 28, "num": 28, "bank": "130", "q": "Theo Hồ Chí Minh, ưu điểm lớn nhất của chủ nghĩa Mác-Lênin là gì?", "options": ["Phương pháp làm việc biện chứng", "Từ bi, bác ái", "Sự tự tu dưỡng đạo đức cá nhân", "Đề cao tính giai cấp công nhân"], "uid": "b130_28"}, {"id": 29, "num": 29, "bank": "130", "q": "Theo Hồ Chí Minh, ưu điểm lớn nhất của Nho giáo là gì?", "options": ["Sự tự tu dưỡng đạo đức cá nhân", "Phương pháp làm việc biện chứng", "Là học thuyết dành cho đại đa số nhân dân lao động", "Trọng dụng hiền tài"], "uid": "b130_29"}, {"id": 30, "num": 30, "bank": "130", "q": "Theo Hồ Chí Minh, ưu điểm lớn nhất của chủ nghĩa Tam dân của Tôn Trung Sơn là gì?", "options": ["Phù hợp với hoàn cảnh thực tế ở Việt Nam", "Sự tự tu dưỡng đạo đức cá nhân", "Phương pháp làm việc biện chứng", "Là học thuyết dành cho đại đa số nhân dân lao động"], "uid": "b130_30"}, {"id": 31, "num": 31, "bank": "130", "q": "Năm 1905, khi học tại trường tiểu học Pháp - Bản xứ (Vinh), Nguyễn Tất Thành lần đầu tiên tiếp xúc với lý tưởng gì của đại cách mạng tư sản Pháp?", "options": ["Tự do, Bình đẳng, Bác ái", "Tất cả chúng ta là anh em!", "Bốn phương vô sản đều là anh em!", "Lao động tất cả các nước, đoàn kết lại!"], "uid": "b130_31"}, {"id": 32, "num": 32, "bank": "130", "q": "Tác phẩm nào của Hồ Chí Minh đề cập đến vấn đề đạo đức sớm nhất?", "options": ["Đường kách mệnh", "Lịch sử nước ta", "Nâng cao đạo đức cách mạng, quét sạch chủ nghĩa cá nhân", "Sửa đổi lối làm việc"], "uid": "b130_32"}, {"id": 33, "num": 33, "bank": "130", "q": "Năm 1909 - 1910, Nguyễn Tất Thành theo cha đến huyện Bình Khê. Huyện đó thuộc tỉnh nào?", "options": ["Tỉnh Bình Định", "Tỉnh Nghệ An", "Tỉnh Thanh Hoá", "Tỉnh Bình Thuận"], "uid": "b130_33"}, {"id": 34, "num": 34, "bank": "130", "q": "Khi sinh hoạt tại câu lạc bộ Phô-bua (Pháp), Nguyễn Ái Quốc đã được phép diễn một vở kịch do Người viết. Vở kịch đó có tên là gì?", "options": ["Con Rồng tre", "Lịch sử nước ta", "Công cuộc khai hoá giết người", "Hành hình kiểu Lin-xơ"], "uid": "b130_34"}, {"id": 35, "num": 35, "bank": "130", "q": "Khi thực dân Pháp tiến hành hai lần khai thác thuộc địa trên đất nước An Nam, nhiều giai cấp mới đã ra đời, trong đó không có giai cấp nào sau đây?", "options": ["giai cấp nông dân", "giai cấp công nhân", "tầng lớp tiểu tư sản", "tầng lớp tư sản dân tộc"], "uid": "b130_35"}, {"id": 36, "num": 36, "bank": "130", "q": "Trong khoảng thời gian 1910-1911, Nguyễn Tất Thành dừng chân lại ở đâu và làm nghề gì?", "options": ["Phan Thiết, dạy học", "Bình Khê, bốc thuốc", "Quy Nhơn, bốc thuốc", "Sài Gòn, dạy học"], "uid": "b130_36"}, {"id": 37, "num": 37, "bank": "130", "q": "Ngày 18/6/1919, khi gửi đến Hội nghị Véc-xay bản Yêu sách của nhân dân An Nam và bị từ chối, Nguyễn Ái Quốc đã nhận thức ra điều gì?", "options": ["Độc lập tự do không thể cầu xin mà có được, phải đấu tranh để giành lấy, “lấy sức ta mà giải phóng cho ta”", "Thà hi sinh tất cả chứ không chịu mất nước, không chịu làm nô lệ", "Trăm điều phải có thần linh pháp quyền", "Vì lợi ích mười năm trồng cây, vì lợi ích trăm năm trồng người"], "uid": "b130_37"}, {"id": 38, "num": 38, "bank": "130", "q": "UNESCO ra Nghị quyết công nhận Chủ tịch Hồ Chí Minh là anh hùng giải phóng dân tộc Việt Nam và nhà văn hóa kiệt xuất vào năm nào?", "options": ["Năm 1987", "Năm 1990", "Năm 1969", "Năm 1991"], "uid": "b130_38"}, {"id": 39, "num": 39, "bank": "130", "q": "“Chúng ta thà hi sinh tất cả, chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ” (Lời kêu gọi toàn quốc kháng chiến). Câu nói này được Chủ tịch Hồ Chí Minh nói vào thời gian nào?", "options": ["19-12-1946", "19-8-1945", "02-9-1945", "07-5-1954"], "uid": "b130_39"}, {"id": 40, "num": 40, "bank": "130", "q": "Khi bị bắt giữ ở Hồng Kông (1931-1933), Hồ Chí Minh mang theo thẻ căn cước có tên là gì?", "options": ["Tống Văn Sơ", "X.Y.Z", "Trần Lực", "Lý Thuỵ"], "uid": "b130_40"}, {"id": 41, "num": 41, "bank": "130", "q": "Nguyễn Ái Quốc là người Việt Nam thứ mấy tham gia vào Đảng Cộng sản Pháp trong thời gian từ 12/1920 đến 6/1923?", "options": ["Duy nhất", "Thứ hai", "Thứ ba", "Thứ mười"], "uid": "b130_41"}, {"id": 42, "num": 42, "bank": "130", "q": "Nguyễn Ái Quốc bị thực dân Anh giam giữ ở Hồng Kông trong thời gian nào?", "options": ["1931-1933", "1941-1941", "1930-1938", "1905-1908"], "uid": "b130_42"}, {"id": 43, "num": 43, "bank": "130", "q": "Nguyễn Ái Quốc tham gia vào Đảng xã hội Pháp năm nào?", "options": ["Đầu năm 1919", "Đầu năm 1920", "Năm 1917", "Năm 1911"], "uid": "b130_43"}, {"id": 44, "num": 44, "bank": "130", "q": "Theo giáo trình tư tưởng Hồ Chí Minh xuất bản năm 2021, khi nghiên cứu môn học tư tưởng Hồ Chí Minh, cần có bao nhiêu cơ sở phương pháp luận?", "options": ["Năm", "Sáu", "Bốn", "Bảy"], "uid": "b130_44"}, {"id": 45, "num": 45, "bank": "130", "q": "Khẩu hiệu chiến lược “Giai cấp vô sản tất cả các nước và các dân tộc bị áp bức, đoàn kết lại” là của tác giả nào?", "options": ["V.I.Lênin", "Các Mác", "Hồ Chí Minh", "Stalin"], "uid": "b130_45"}, {"id": 46, "num": 46, "bank": "130", "q": "Khẩu hiệu chiến lược “Vô sản tất cả các nước, đoàn kết lại” là của tác giả nào?", "options": ["Các Mác", "V.I.Lênin", "Hồ Chí Minh", "Stalin"], "uid": "b130_46"}, {"id": 47, "num": 47, "bank": "130", "q": "Khẩu hiệu chiến lược “Lao động tất cả các nước, đoàn kết lại” là của tác giả nào?", "options": ["Hồ Chí Minh", "V.I.Lênin", "Các Mác", "Ph.Ăngghen"], "uid": "b130_47"}, {"id": 48, "num": 48, "bank": "130", "q": "Nguyễn Ái Quốc đã tán thành Quốc tế Cộng sản (3/1919) do ai sáng lập?", "options": ["V.I.Lênin", "Các Mác", "Ph.Ăngghen", "Giô-dép Môn"], "uid": "b130_48"}, {"id": 49, "num": 49, "bank": "130", "q": "“Tất cả các dân tộc trên thế giới đều sinh ra bình đẳng, dân tộc nào cũng có quyền sống, quyền tự do và quyền mưu cầu hạnh phúc”. Hồ Chí Minh nói câu đó trong văn kiện nào?", "options": ["Tuyên ngôn độc lập", "Di chúc", "Lịch sử nước ta", "Bản án chế độ thực dân Pháp"], "uid": "b130_49"}, {"id": 50, "num": 50, "bank": "130", "q": "Hạt nhân cốt lõi nhất trong hệ thống tư tưởng Hồ Chí Minh là gì?", "options": ["Độc lập dân tộc gắn liền chủ nghĩa xã hội", "Lý luận gắn liền thực tiễn", "Học đi đôi với hành", "Lịch sử gắn liền logic"], "uid": "b130_50"}, {"id": 51, "num": 51, "bank": "130", "q": "Nhân tố nào sau đây thuộc phẩm chất trí tuệ đặc sắc nhất làm điều kiện cho Nguyễn Ái Quốc trở thành một nhà tư tưởng?", "options": ["Tư duy độc lập, tự chủ, sáng tạo, đầu óc phê phán tinh tường", "Tấm lòng yêu nước nhiệt thành", "Có đạo đức cách mạng", "Có cuộc sống giản dị"], "uid": "b130_51"}, {"id": 52, "num": 52, "bank": "130", "q": "Theo Hồ Chí Minh, lực lượng giải phóng dân tộc gồm những ai?", "options": ["Toàn dân tộc", "Công nhân và nông dân", "Công nhân, nông dân, và lao động trí óc", "Học sinh, sinh viên, tiểu tư sản, tư sản dân tộc"], "uid": "b130_52"}, {"id": 53, "num": 53, "bank": "130", "q": "Theo Hồ Chí Minh, muốn thức tỉnh một dân tộc, trước hết phải thức tỉnh bộ phận dân cư nào?", "options": ["Thanh niên", "Nhi đồng", "Công nhân", "Nông dân"], "uid": "b130_53"}, {"id": 54, "num": 54, "bank": "130", "q": "Hồ Chí Minh ví tuổi trẻ như mùa nào trong năm?", "options": ["Mùa xuân", "Mùa thu", "Mùa hè", "Mùa đông"], "uid": "b130_54"}, {"id": 55, "num": 55, "bank": "130", "q": "Địa danh đầu tiên Hồ Chí Minh đặt chân đến khi mới về nước, tại cột mốc 108 trên biên giới Việt - Trung thuộc huyện nào của tỉnh nào?", "options": ["Huyện Hà Quảng, tỉnh Cao Bằng", "Huyện Trùng Khánh, tỉnh Cao Bằng", "Huyện Hạ Lang, tỉnh Cao Bằng", "Huyện Quảng Hoà, tỉnh Cao Bằng"], "uid": "b130_55"}, {"id": 56, "num": 56, "bank": "130", "q": "Xã hội Việt Nam vào cuối thế kỷ XIX đầu thế kỷ XX có những mâu thuẫn nào?", "options": ["Mâu thuẫn giữa nông dân với địa chủ; Mâu thuẫn giữa dân tộc Việt Nam với chủ nghĩa thực dân và tay sai", "Mâu thuẫn giữa nông dân với địa chủ", "Mâu thuẫn giữa dân tộc Việt Nam với chủ nghĩa thực dân và tay sai", "Mâu thuẫn giữa giai cấp vô sản và giai cấp tư sản"], "uid": "b130_56"}, {"id": 57, "num": 57, "bank": "130", "q": "Xã hội Việt Nam vào cuối thế kỷ XIX đầu thế kỷ XX có mâu thuẫn nào gay gắt nhất, chủ yếu nhất?", "options": ["Mâu thuẫn giữa dân tộc Việt Nam với chủ nghĩa thực dân và tay sai", "Mâu thuẫn giữa nông dân với địa chủ", "Mâu thuẫn giữa dân tộc Việt Nam với chủ nghĩa thực dân Pháp", "Mâu thuẫn giữa giai cấp vô sản và giai cấp tư sản"], "uid": "b130_57"}, {"id": 58, "num": 58, "bank": "130", "q": "Việc tham gia sáng lập Đảng Cộng sản Pháp (12/1920) đã đánh dấu Nguyễn Ái Quốc-Hồ Chí Minh có sự chuyển biến về chất, từ chủ nghĩa yêu nước đến với điều gì?", "options": ["chủ nghĩa Lênin", "chủ nghĩa cá nhân", "chủ nghĩa vô thần", "chủ nghĩa sôvanh"], "uid": "b130_58"}, {"id": 59, "num": 59, "bank": "130", "q": "Việc tham gia sáng lập Đảng Cộng sản Pháp (12/1920) đã đánh dấu Nguyễn Ái Quốc - Hồ Chí Minh có sự chuyển biến về chất, từ giác ngộ dân tộc đến với giác ngộ điều gì?", "options": ["giai cấp", "quốc tế", "vô sản", "công nhân"], "uid": "b130_59"}, {"id": 60, "num": 60, "bank": "130", "q": "Việc tham gia sáng lập Đảng Cộng sản Pháp (12/1920) đã đánh dấu Nguyễn Ái Quốc - Hồ Chí Minh có sự chuyển biến về chất, từ người yêu nước trở thành người như thế nào?", "options": ["chiến sĩ cộng sản quốc tế", "người cộng sản quốc tế", "người cộng sản Việt Nam", "anh hùng giải phóng dân tộc"], "uid": "b130_60"}, {"id": 61, "num": 61, "bank": "130", "q": "Con đường cách mạng mà Hồ Chí Minh tìm thấy cho dân tộc Việt Nam là con đường gì?", "options": ["Cách mạng vô sản", "Cách mạng tư sản", "Cách mạng dân tộc dân chủ nhân dân", "Cách mạng xã hội chủ nghĩa"], "uid": "b130_61"}, {"id": 62, "num": 62, "bank": "130", "q": "Tác phẩm nào đã giúp Hồ Chí Minh tìm ra con đường giải phóng dân tộc Việt Nam?", "options": ["Sơ thảo lần thứ nhất những vấn đề dân tộc và thuộc địa (V.I.Lênin)", "Tuyên ngôn của Đảng Cộng sản (Các Mác)", "Nguồn gốc của gia đình, chế độ tư hữu và nhà nước (Ph.Ăngghen)", "Thà ít mà tốt (V.I.Lênin)"], "uid": "b130_62"}, {"id": 63, "num": 63, "bank": "130", "q": "Thực chất vấn đề dân tộc trong tư tưởng Hồ Chí Minh là gì?", "options": ["Cuộc đấu tranh giải phóng của dân tộc thuộc địa, chống chủ nghĩa thực dân, đế quốc để xây dựng nhà nước độc lập", "Cuộc đấu tranh giải phóng của dân tộc thuộc địa, chống phong kiến để xây dựng nhà nước độc lập", "Cuộc đấu tranh giải phóng của dân tộc thuộc địa ở Đông Dương, chống phong kiến để xây dựng nhà nước độc lập", "Cuộc đấu tranh giải phóng của dân tộc thuộc địa, chống tay sai để xây dựng nhà nước độc lập"], "uid": "b130_63"}, {"id": 64, "num": 64, "bank": "130", "q": "Khi nghiên cứu về cách Tháng Mười Nga (1917), Nguyễn Ái Quốc đã xác định đó là cuộc cách mạng như thế nào?", "options": ["Cách mạng triệt để", "Cách mạng tư sản", "Cách mạng chưa triệt để", "Cách mạng văn hoá"], "uid": "b130_64"}, {"id": 65, "num": 65, "bank": "130", "q": "Trong tư tưởng Hồ Chí Minh, tư tưởng bạo lực cách mạng luôn thống nhất với yếu tố nào?", "options": ["Hoà bình và Nhân đạo", "Hoà Bình và Bạo lực", "Hoà Bình và Chiến tranh", "Hoà bình và Cách mạng"], "uid": "b130_65"}, {"id": 66, "num": 66, "bank": "130", "q": "Theo HCM, khát vọng lớn nhất của dân tộc thuộc địa là gì?", "options": ["Độc lập, tự do", "Giàu có, thịnh vượng", "Việc làm", "Sát nhập lãnh thổ với một nước thuộc địa khác"], "uid": "b130_66"}, {"id": 67, "num": 67, "bank": "130", "q": "Theo Hồ Chí Minh, trong thời kỳ quá độ tồn tại mấy hình thức sở hữu về kinh tế?", "options": ["Bốn", "Năm", "Ba", "Hai"], "uid": "b130_67"}, {"id": 68, "num": 68, "bank": "130", "q": "Theo Hồ Chí Minh, trong thời kỳ quá độ tồn tại mấy thành phần kinh tế?", "options": ["Năm", "Bốn", "Ba", "Hai"], "uid": "b130_68"}, {"id": 69, "num": 69, "bank": "130", "q": "Theo Hồ Chí Minh, có mấy loại hình quá độ lên chủ nghĩa xã hội?", "options": ["Hai", "Một", "Ba", "Bốn"], "uid": "b130_69"}, {"id": 70, "num": 70, "bank": "130", "q": "Nói về đặc trưng bản chất của chủ nghĩa xã hội, Hồ Chí Minh nêu lên mấy đặc trưng?", "options": ["Bốn", "Năm", "Sáu", "Tám"], "uid": "b130_70"}, {"id": 71, "num": 71, "bank": "130", "q": "Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên chủ nghĩa xã hội năm 1991 nêu lên mấy đặc trưng bản chất về chủ nghĩa xã hội?", "options": ["6 đặc trưng", "8 đặc trưng", "4 đặc trưng", "7 đặc trưng"], "uid": "b130_71"}, {"id": 72, "num": 72, "bank": "130", "q": "Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên chủ nghĩa xã hội năm 2011 nêu lên mấy đặc trưng bản chất về chủ nghĩa xã hội?", "options": ["8 đặc trưng", "6 đặc trưng", "4 đặc trưng", "7 đặc trưng"], "uid": "b130_72"}, {"id": 73, "num": 73, "bank": "130", "q": "Đại hội đại biểu toàn quốc lần thứ X của Đảng Cộng sản Việt Nam (năm 2006) nêu lên mấy đặc trưng về chủ nghĩa xã hội?", "options": ["8 đặc trưng", "6 đặc trưng", "4 đặc trưng", "7 đặc trưng"], "uid": "b130_73"}, {"id": 74, "num": 74, "bank": "130", "q": "Đại hội đại biểu toàn quốc lần thứ XI của Đảng Cộng sản Việt Nam ( năm 2011) nêu lên mấy đặc trưng về chủ nghĩa xã hội?", "options": ["8 đặc trưng", "6 đặc trưng", "4 đặc trưng", "7 đặc trưng"], "uid": "b130_74"}, {"id": 75, "num": 75, "bank": "130", "q": "Theo Hồ Chí Minh, động lực quyết định nhất của chủ nghĩa xã hội là gì?", "options": ["Con người", "Kinh tế", "Chính trị", "Quốc phòng an ninh"], "uid": "b130_75"}, {"id": 76, "num": 76, "bank": "130", "q": "Theo Hồ Chí Minh, muốn xây dựng chủ nghĩa xã hội trước hết cần có cái gì?", "options": ["Con người xã hội chủ nghĩa", "Sự giúp đỡ của các nước trong phe xã hội chủ nghĩa", "Sự giúp đỡ của các nước tiến bộ", "Thành tựu khoa học công nghệ"], "uid": "b130_76"}, {"id": 77, "num": 77, "bank": "130", "q": "Theo Hồ Chí Minh, chủ nghĩa cộng sản thích ứng ở đâu dễ hơn?", "options": ["Châu Á", "Châu Âu", "Châu Phi", "Châu Mỹ"], "uid": "b130_77"}, {"id": 78, "num": 78, "bank": "130", "q": "Theo Hồ Chí Minh, chủ nghĩa xã hội là gì?", "options": ["Chủ nghĩa xã hội là một xã hội dân giàu, nước mạnh, dân chủ, công bằng, đạo đức và văn minh, một xã hội ưu việt nhất", "Chủ nghĩa xã hội là một xã hội dân giàu, nước mạnh, công bằng, dân chủ và văn minh, một xã hội ưu việt nhất", "Chủ nghĩa xã hội là một xã hội dân giàu, tôn trọng ý kiến của người dân, không phân biệt thành phần, gái trai, giàu nghèo", "Chủ nghĩa xã hội là một xã hội do nhân dân làm chủ, không phân biệt thành phần, gái trai, giàu nghèo"], "uid": "b130_78"}, {"id": 79, "num": 79, "bank": "130", "q": "Theo Hồ Chí Minh, lực lượng xây dựng chủ nghĩa xã hội là ai?", "options": ["Toàn dân tộc", "Toàn Đảng", "Toàn quân", "Thanh niên"], "uid": "b130_79"}, {"id": 80, "num": 80, "bank": "130", "q": "Điền vào chỗ trống để hoàn chỉnh câu: \"Làm cách mệnh rồi thì quyền giao cho […...] chớ để trong tay bọn ít người\" (Hồ Chí Minh)", "options": ["số đông người", "tiểu tư sản", "giai cấp công nhân", "tầng lớp quý tộc"], "uid": "b130_80"}, {"id": 81, "num": 81, "bank": "130", "q": "Nét độc đáo trong phong cách tư duy biện chứng của Hồ Chí Minh là ở chỗ bên cạnh việc chỉ ra các nguồn động lực phát triển của chủ nghĩa xã hội, Người còn cảnh báo và ngăn ngừa nhiều trở lực. Trong số những trở lực đó, trở lực nào là nguy hiểm nhất?", "options": ["Chủ nghĩa cá nhân", "Tham ô, lãng phí, quan liêu", "Chia rẽ, bè phái, mất đoàn kết, vô kỷ luật", "Chủ quan, bảo thủ, giáo điều, lười biếng, không chịu học tập cái mới"], "uid": "b130_81"}, {"id": 82, "num": 82, "bank": "130", "q": "Theo Hồ Chí Minh, đặc điểm lớn nhất của nước ta khi bước vào thời kỳ quá độ là gì?", "options": ["Từ một nước nông nghiệp lạc hậu tiến lên chủ nghĩa xã hội không phải kinh qua giai đoạn phát triển tư bản chủ nghĩa", "Từ một nước nông nghiệp lạc hậu tiến lên chủ nghĩa xã hội, tiến hành công nghiệp hoá và áp dụng khoa học - kỹ thuật", "Từ một nước nông nghiệp lạc hậu tiến lên chủ nghĩa xã hội, tiến hành công nghiệp hoá kết hợp hiện đại hoá", "Từ một nước công nghiệp lạc hậu tiến lên chủ nghĩa xã hội, tiến hành hiện đại hoá"], "uid": "b130_82"}, {"id": 83, "num": 83, "bank": "130", "q": "Theo Hồ Chí Minh, thực chất của thời kỳ quá độ lên chủ nghĩa xã hội ở Việt Nam là gì?", "options": ["Biến nền sản xuất nhỏ, lạc hậu thành nền sản xuất lớn, hiện đại", "Biến nền sản xuất đơn giản thành kinh tế thị trường", "Biến phân phối sản phẩm từ đơn giản đến công bằng", "Biến nhà máy, xí nghiệp quy mô nhỏ, thành nhà máy, xí nghiệp quy mô lớn"], "uid": "b130_83"}, {"id": 84, "num": 84, "bank": "130", "q": "Theo Chủ tịch Hồ Chí Minh, khi trượt ra khỏi mục tiêu cao nhất của chủ nghĩa xã hội, thì chủ nghĩa xã hội khi đó được gọi là gì?", "options": ["chủ nghĩa xã hội giả hiệu", "chủ nghĩa xã hội không tưởng", "chủ nghĩa xã hội khoa học", "chủ nghĩa xã hội hiện thực"], "uid": "b130_84"}, {"id": 85, "num": 85, "bank": "130", "q": "Theo Chủ tịch Hồ Chí Minh, chế độ chính trị của chủ nghĩa xã hội chỉ được đảm bảo và đứng vững trên cơ sở nào?", "options": ["Sự lãnh đạo của Đảng Cộng sản Việt Nam", "Nâng cao vai trò quản lý của Nhà nước", "Phát huy sức mạnh của nhân dân", "Cán bộ, đảng viên có đức có tài"], "uid": "b130_85"}, {"id": 86, "num": 86, "bank": "130", "q": "Chủ tịch Hồ Chí Minh nói: “(….) và (….) là hai chân của nền kinh tế nước nhà”. Hãy điền từ vào chỗ trống?", "options": ["Công nghiệp và nông nghiệp", "Công nghiệp và dịch vụ", "Công nghiệp và công nghệ", "Nông nghiệp và công nghệ"], "uid": "b130_86"}, {"id": 87, "num": 87, "bank": "130", "q": "Chủ tịch Hồ Chí Minh quan niệm, trong thời kỳ xây dựng chủ nghĩa xã hội, một người có tài và đức thì phải có phẩm chất chính trị, trình độ học vấn, chuyên môn và nghiệp vụ gắn liền với nhau, trong đó chính trị là tinh thần, còn chuyên môn là gì?", "options": ["Thể xác", "Tâm hồn", "Cốt lõi", "Nền tảng"], "uid": "b130_87"}, {"id": 88, "num": 88, "bank": "130", "q": "Để đi lên chủ nghĩa xã hội, Chủ tịch Hồ Chí Minh nêu ra một hệ động lực, trong đó hạt nhân là yếu tố nào?", "options": ["Sự lãnh đạo của Đảng Cộng sản Việt Nam", "Nâng cao vai trò quản lý của Nhà nước", "Phát huy sức mạnh của nhân dân", "Cán bộ, đảng viên có đức có tài"], "uid": "b130_88"}, {"id": 89, "num": 89, "bank": "130", "q": "Theo Chủ tịch Hồ Chí Minh, khi xem xét dưới góc độ là động lực thì yếu tố nào quyết định nhất sự thành bại của chủ nghĩa xã hội?", "options": ["Con người xã hội chủ nghĩa", "Sự gắn liền giữa kinh tế và chính trị", "Sự áp dụng thành tựu khoa học công nghệ vào công nghiệp hoá", "Văn hoá xã hội chủ nghĩa"], "uid": "b130_89"}, {"id": 90, "num": 90, "bank": "130", "q": "Theo Chủ tịch Hồ Chí Minh, trong thời kỳ quá độ lên chủ nghĩa xã hội, cần thực hiện những nhiệm vụ gì?", "options": ["Vừa xây dựng vừa cải tạo, lấy xây dựng làm trọng tâm", "Vừa xây dựng vừa cải tạo, lấy cải tạo làm trọng tâm", "Xây dựng nhiều tiền đề mới", "Cải tạo tất cả cái cũ của xã hội trước đó"], "uid": "b130_90"}, {"id": 91, "num": 91, "bank": "130", "q": "Ở nước ta, ai là người đầu tiên chủ trương phát triển cơ cấu kinh tế nhiều thành phần trong suốt thời kỳ quá độ lên chủ nghĩa xã hội?", "options": ["Chủ tịch Hồ Chí Minh", "Đại tướng Võ Nguyên Giáp", "Thủ tướng Phạm Văn Đồng", "Tổng Bí thư Nguyễn Phú Trọng"], "uid": "b130_91"}, {"id": 92, "num": 92, "bank": "130", "q": "Về nội dung kinh tế, Chủ tịch Hồ Chí Minh khuyến khích và giúp đỡ những nhà tư sản công thương đi theo chủ nghĩa xã hội bằng hình thức kinh tế nào?", "options": ["Tư bản nhà nước", "Tư bản tư nhân", "Tư bản độc quyền", "Hợp tác xã"], "uid": "b130_92"}, {"id": 93, "num": 93, "bank": "130", "q": "Theo Hồ Chí Minh, trở lực nguy hiểm nhất trong quá trình xây dựng chủ nghĩa xã hội là gì?", "options": ["Chủ nghĩa cá nhân", "Chủ nghĩa sôvanh", "Chủ nghĩa cơ hội", "Chủ nghĩa xét lại"], "uid": "b130_93"}, {"id": 94, "num": 94, "bank": "130", "q": "Trong thời kỳ quá độ lên chủ nghĩa xã hội, về lĩnh vực văn hóa – xã hội, Chủ tịch Hồ Chí Minh nhấn mạnh vấn đề gì?", "options": ["Dân tộc, khoa học, đại chúng", "Cách mạng, khoa học, nhân văn", "Dân tộc, đại chúng, tiên tiến", "Cách mạng, khoa học, dân tộc"], "uid": "b130_94"}, {"id": 95, "num": 95, "bank": "130", "q": "Trong thời đại Hồ Chí Minh, xây dựng chủ nghĩa xã hội có phải là một hiện tượng phổ biến mang tính quốc tế hay không?", "options": ["Có", "Không", "Không có câu trả lời", "Chưa xác định được"], "uid": "b130_95"}, {"id": 96, "num": 96, "bank": "130", "q": "Trong thời đại Hồ Chí Minh, xây dựng chủ nghĩa xã hội là một hiện tượng phổ biến mang tính chất gì?", "options": ["quốc tế", "địa phương", "quốc gia", "trung ương"], "uid": "b130_96"}, {"id": 97, "num": 97, "bank": "130", "q": "Theo Hồ Chí Minh, khi xác định bước đi và biện pháp đi lên chủ nghĩa xã hội, phải xuất phát từ đâu?", "options": ["Điều kiện thực tế khách quan của đất nước", "Ý chí của người đứng đầu bộ máy nhà nước", "Sự tác động bên ngoài của phe xã hội chủ nghĩa", "Sự tác động bên ngoài của các nước tiến bộ"], "uid": "b130_97"}, {"id": 98, "num": 98, "bank": "130", "q": "Theo Hồ Chí Minh, “tiến nhanh, tiến mạnh, tiến vững chắc lên chủ nghĩa xã hội” có nghĩa là gì?", "options": ["phải làm vững chắc từng bước, phù hợp với thực tế; không làm bừa, làm ẩu, không đốt cháy giai đoạn, không chủ quan duy ý chí", "đi thật nhanh, tiến thật vững", "phát triển nhanh, toàn diện, dựa vào thực tế đất nước", "dùng mọi biện pháp để đạt được chủ nghĩa xã hội nhanh chóng"], "uid": "b130_98"}, {"id": 99, "num": 99, "bank": "130", "q": "Khi đi lên chủ nghĩa xã hội, theo Hồ Chí Minh “con đường phải đi của chúng ta” và cũng là nhiệm vụ trọng tâm của thời kỳ quá độ là gì?", "options": ["Công nghiệp hoá xã hội chủ nghĩa", "Tiến hành công nghiệp nặng", "Phát triển nền nông nghiệp toàn diện", "Gắn công nghiệp và nông nghiệp"], "uid": "b130_99"}, {"id": 100, "num": 100, "bank": "130", "q": "Theo Hồ Chí Minh, sự nghiệp xây dựng chủ nghĩa xã hội là sự nghiệp của ai?", "options": ["Toàn dân", "Công nhân, nông dân", "Trí thức", "Tiểu tư sản"], "uid": "b130_100"}, {"id": 101, "num": 101, "bank": "130", "q": "Chủ tịch Hồ Chí Minh đã tiếp thu những tiền đề lý luận nào của các nhà kinh điển chủ nghĩa Mác-Lênin để xây dựng những quan điểm về chủ nghĩa xã hội ở Việt Nam?", "options": ["Lý luận cách mạng không ngừng; Học thuyết hình thái kinh tế - xã hội", "Học thuyết giá trị thặng dư", "Học thuyết hình thái kinh tế - xã hội", "Các mạng vô sản"], "uid": "b130_101"}, {"id": 102, "num": 102, "bank": "130", "q": "Các Mác dự báo chủ nghĩa xã hội sẽ nổ ra đầu tiên ở đâu ?", "options": ["Nước Anh", "Nước Pháp", "Nước Đức", "Nước Nga"], "uid": "b130_102"}, {"id": 103, "num": 103, "bank": "130", "q": "Chủ tịch Hồ Chí Minh tiếp cận chủ nghĩa xã hội từ những phương diện nào?", "options": ["Từ yêu cầu giải phóng dân tộc, từ đạo đức và từ văn hoá", "Từ chủ nghĩa Mác-Lênin", "Từ phong trào cộng sản và công nhân quốc tế", "Từ phong trào yêu nước"], "uid": "b130_103"}, {"id": 104, "num": 104, "bank": "130", "q": "Khi đề cập đến việc thực hiện chế độ sở hữu xã hội về tư liệu sản xuất, và thực hiện nguyên tắc phân phối theo lao động, để không còn áp bức, bóc lột, bất công, Chủ tịch Hồ Chí Minh nêu ra nguyên tắc gì?", "options": ["Công bằng, bình đẳng", "Nhân đạo trong phân phối sản phẩm", "Trả lương cao cho công nhân", "Chia cổ phần cho công nhân"], "uid": "b130_104"}, {"id": 105, "num": 105, "bank": "130", "q": "Theo Chủ tịch Hồ Chí Minh, muốn có nền kinh tế xã hội chủ nghĩa phát triển cao, phải gắn liền với yếu tố nào?", "options": ["khoa học - kỹ thuật", "đạo đức của mỗi người", "năng lực của cá nhân", "ý chí của tập thể"], "uid": "b130_105"}, {"id": 106, "num": 106, "bank": "130", "q": "Mục tiêu tổng quát của chủ nghĩa xã hội theo quan điểm Chủ tịch Hồ Chí Minh là gì?", "options": ["Độc lập, tự do, hạnh phúc", "Phát triển bền vững", "Ứng dụng khoa học – kỹ thuật vào kinh tế", "Phát triển dịch vụ"], "uid": "b130_106"}, {"id": 107, "num": 107, "bank": "130", "q": "Chủ tịch Hồ Chí Minh quan niệm, mục tiêu cao nhất của chủ nghĩa xã hội là gì?", "options": ["Nâng cao đời sống người dân", "Nâng cao đời sống cán bộ, đảng viên", "Nâng cao giá trị thặng dư", "Nâng cao giá trị riêng của mỗi cá nhân"], "uid": "b130_107"}, {"id": 108, "num": 108, "bank": "130", "q": "Chủ tịch Hồ Chí Minh nói, cách mạng trước hết phải có cái gì?", "options": ["Đảng cách mạng", "Khoa học công nghệ", "Con người xã hội chủ nghĩa", "Đội quân cách mạng"], "uid": "b130_108"}, {"id": 109, "num": 109, "bank": "130", "q": "Đảng Cộng sản Việt Nam hoạt động theo mấy nguyên tắc sinh hoạt đảng kiểu mới của giai cấp vô sản?", "options": ["8 nguyên tắc", "6 nguyên tắc", "7 nguyên tắc", "5 nguyên tắc"], "uid": "b130_109"}, {"id": 110, "num": 110, "bank": "130", "q": "Chủ tịch Hồ Chí Minh nhận định, trước khi có Đảng, cách mạng Việt Nam như thế nào?", "options": ["Như đi trong đêm tối ko có đường ra", "Thắng lợi to lớn", "Là một bộ phận của cách mạng vô sản trên thế giới", "Chắc chắn sẽ giành thắng lợi"], "uid": "b130_110"}, {"id": 111, "num": 111, "bank": "130", "q": "Trong những nguyên tắc sinh hoạt đảng, nguyên tắc nào là cơ bản nhất?", "options": ["Tập trung, dân chủ", "Tự phê bình và phê bình", "Tập thể lãnh đạo, cá nhân phụ trách", "Đoàn kết, thống nhất trong Đảng"], "uid": "b130_111"}, {"id": 112, "num": 112, "bank": "130", "q": "Trong những nguyên tắc sinh hoạt đảng, nguyên tắc nào làm cho cái tốt nảy nở như hoa mùa Xuân, làm cho phần xấu dần dần mất đi?", "options": ["Tự phê bình và phê bình", "Tập trung, dân chủ", "Tập thể lãnh đạo, cá nhân phụ trách", "Đoàn kết, thống nhất trong Đảng"], "uid": "b130_112"}, {"id": 113, "num": 113, "bank": "130", "q": "Trong những nguyên tắc sinh hoạt đảng, nguyên tắc nào làm cho Đảng có sức mạnh to lớn?", "options": ["Kỷ luật, nghiêm minh, tự giác", "Tập thể lãnh đạo, cá nhân phụ trách", "Đoàn kết, thống nhất trong Đảng", "Tập trung, dân chủ"], "uid": "b130_113"}, {"id": 114, "num": 114, "bank": "130", "q": "Hội nghị hợp nhất thành lập Đảng Cộng sản Việt Nam đã thông qua nhiều văn kiện, trong đó không có văn kiện nào?", "options": ["Những điều đảng viên không được làm", "Chương trình vắn tắt và Điều lệ vắn tắt", "Sách lược vắn tắt", "Chính cương vắn tắt"], "uid": "b130_114"}, {"id": 115, "num": 115, "bank": "130", "q": "Đảng Cộng sản Việt Nam ra đời là kết quả từ sự kết hợp của những yếu tố nào?", "options": ["Chủ nghĩa Mác-Lênin, phong trào công nhân và phong trào yêu nước", "Chủ nghĩa Mác và phong trào công nhân", "Chủ nghĩa Lênin và phong trào công nhân", "Chủ nghĩa Mác-Lênin và phong trào yêu nước"], "uid": "b130_115"}, {"id": 116, "num": 116, "bank": "130", "q": "Đặc điểm nào sau đây không nói về sự ra đời của giai cấp công nhân Việt Nam đầu thế kỷ XX ?", "options": ["Có số lượng đông đảo", "gắn liền với quá trình khai thác thuộc địa lần thứ 1 của thực dân Pháp", "xuất thân từ giai cấp nông dân, có mối quan hệ chặt chẽ và trực tiếp với giai cấp nông dân", "bị phong kiến, đế quốc áp bức, bóc lột"], "uid": "b130_116"}, {"id": 117, "num": 117, "bank": "130", "q": "Luận điểm: “Đảng muốn vững thì phải có chủ nghĩa làm cốt, trong đảng ai cũng phải hiểu, ai cũng làm theo chủ nghĩa ấy. Đảng mà không có chủ nghĩa cũng như người không có trí khôn, tàu không có bàn chỉ nam” được trích từ tác phẩm nào của Hồ Chí Minh?", "options": ["Đường kách mệnh", "Di chúc", "Cần, Kiệm, Liêm, Chính", "Sửa đổi lối làm việc"], "uid": "b130_117"}, {"id": 118, "num": 118, "bank": "130", "q": "Cụm từ “Đảng ta là một Đảng cầm quyền” được Hồ Chí Minh đề cập trong tác phẩm nào?", "options": ["Di chúc", "Sửa đổi lối làm việc", "Cần, Kiệm, Liêm, Chính", "Đường kách mệnh"], "uid": "b130_118"}, {"id": 119, "num": 119, "bank": "130", "q": "Luận điểm: “Phải giữ gìn Đảng ta thật trong sạch, phải xứng đáng là người lãnh đạo, là người đầy tớ thật trung thành của nhân dân” được trích từ tác phẩm nào của Hồ Chí Minh?", "options": ["Di chúc", "Sửa đổi lối làm việc", "Cần, Kiệm, Liêm, Chính", "Đường kách mệnh"], "uid": "b130_119"}, {"id": 120, "num": 120, "bank": "130", "q": "Luận điểm: “Cách mệnh trước hết phải có cái gì? Trước hết phải có đảng cách mệnh, để trong thì vận động và tổ chức dân chúng, ngoài thì liên lạc với dân tộc bị áp bức và vô sản giai cấp ở mọi nơi. Đảng có vững thì cách mệnh mới thành công, cũng như người cầm lái có vững thuyền mới chạy” được trích từ tác phẩm nào của Hồ Chí Minh?", "options": ["Đường kách mệnh", "Di chúc", "Cần, Kiệm, Liêm, Chính", "Sửa đổi lối làm việc"], "uid": "b130_120"}, {"id": 121, "num": 121, "bank": "130", "q": "Chọn từ thích hợp điền vào chỗ trống: “Một dân tộc, mỗi đảng và mỗi con người, ngày hôm qua là vĩ đại, có sức hấp dẫn lớn, không nhất định hôm nay và ngày mai vẫn được mọi người yêu mến và ca ngợi, nếu lòng dạ không trong sáng nữa, nếu sa vào […….] ”", "options": ["chủ nghĩa cá nhân", "chủ nghĩa sô-vanh", "chủ nghĩa xét lại", "chủ nghĩa cơ hội"], "uid": "b130_121"}, {"id": 122, "num": 122, "bank": "130", "q": "Theo Hồ Chí Minh, học không chỉ để lấy bằng cấp, mà còn để làm gì?", "options": ["Học để làm việc, làm người, làm cán bộ", "Học để làm quan", "Học để có lương cao", "Học để thăng tiến"], "uid": "b130_122"}, {"id": 123, "num": 123, "bank": "130", "q": "Theo Hồ Chí Minh, chủ nghĩa cá nhân là chỉ muốn “mọi người vì mình” mà không biết “mình vì mọi người”, là thứ [......], còn nguy hiểm hơn cả giặc ngoại xâm, là một trở ngại lớn trong xây dựng chủ nghĩa xã hội. Tìm từ thích hợp điền vào chỗ trống?", "options": ["vi trùng độc hại", "vi rút độc hại", "căn bệnh xấu xa", "căn bệnh ung thư"], "uid": "b130_123"}, {"id": 124, "num": 124, "bank": "130", "q": "Hồ Chí Minh đề cập đạo đức trong những quan hệ nào của con người?", "options": ["Đối với mình, đối với người, đối với việc", "Đối với tổ chức, đoàn thể, cơ quan", "Đối với cá nhân, đối với tập thể", "Đối với nhân loại"], "uid": "b130_124"}, {"id": 125, "num": 125, "bank": "130", "q": "Muốn có đạo đức cách mạng, theo Chủ tịch Hồ Chí Minh, người Việt Nam phải thực hiện theo nhiều nguyên tắc, trong đó không có nguyên tắc nào dưới đây?", "options": ["Đề cao lợi ích cá nhân lên trên lợi ích tập thể", "Nói đi đôi với làm, nêu gương về đạo đức", "Xây đi đôi với chống", "Phải tu dưỡng đạo đức tu dưỡng suốt đời"], "uid": "b130_125"}, {"id": 126, "num": 126, "bank": "130", "q": "Phẩm chất đạo đức nào của người Việt Nam không được Hồ Chí Minh nhắc đến?", "options": ["Trung với vua, hiếu với cha mẹ", "Có tinh thần quốc tế trong sáng", "Cần, Kiệm, Liêm, Chính, Chí công vô tư", "Yêu thương con người, sống có tình có nghĩa"], "uid": "b130_126"}, {"id": 127, "num": 127, "bank": "130", "q": "Theo Hồ Chí Minh, chữ Chính cần đặt trong ba mối quan hệ nào?", "options": ["Đối với mình, đối với người, đối với việc", "Đối với tổ chức, đoàn thể, cơ quan", "Đối với cá nhân, đối với tập thể", "Đối với nhân loại"], "uid": "b130_127"}, {"id": 128, "num": 128, "bank": "130", "q": "Chủ tịch Hồ Chí Minh có bao nhiêu tên gọi và bút danh?", "options": ["Hiện nay, có 174 tên gọi và bút danh", "Hiện nay, có 170 tên gọi và bút danh", "Hiện nay, có 154 tên gọi và bút danh", "Hiện nay, có 164 tên gọi và bút danh"], "uid": "b130_128"}, {"id": 129, "num": 129, "bank": "130", "q": "Theo Chủ tịch Hồ Chí Minh, những căn bệnh nào sau đây sẽ gây mất đoàn kết, gây rối cho công tác ?", "options": ["Tư túng, chia rẽ, kiêu ngạo", "Lãng phí, quan liêu", "Chủ nghĩa cá nhân", "Đặc quyền, đặc lợi"], "uid": "b130_129"}, {"id": 130, "num": 130, "bank": "130", "q": "Chủ tịch Hồ Chí Minh coi tham ô, lãng phí, quan liêu là loại giặc gì ?", "options": ["Giặc “nội xâm”", "Giặc ngoại xâm", "Giặc tư sản", "Giặc thực dân"], "uid": "b130_130"}], "exam1": [{"uid": "ex1_1", "id": 1, "num": 1, "bank": "exam1", "match130": null, "q": "Nội dung cốt lõi trong nghiên cứu hệ thống các quan điểm lý luận về cách mạng Việt Nam của môn học Tư tưởng Hồ Chí Minh?", "options": ["Tư tưởng về độc lập dân tộc gắn liền với chủ nghĩa xã hội", "Tư tưởng về con đường cách mạng vô sản để giải phóng dân tộc", "Tư tưởng về sự lãnh đạo của Đảng Cộng sản", "Tư tưởng về chủ nghĩa xã hội"]}, {"uid": "ex1_2", "id": 2, "num": 2, "bank": "exam1", "match130": null, "q": "Để xây dựng đội ngũ cán bộ, công chức đủ đức và tài, Hồ Chí Minh đã yêu cầu phải qua kỳ thi gồm những môn nào?", "options": ["Lịch sử, địa lý, chính trị, pháp luật, kinh tế, ngoại ngữ (tự chọn)", "Lịch sử, địa lý, chính trị, pháp luật, kinh tế, ngoại ngữ", "Lịch sử, địa lý, chính trị, pháp luật, kinh tế, Anh văn", "Lịch sử, địa lý, chính trị, pháp luật, kinh tế, Nga văn"]}, {"uid": "ex1_3", "id": 3, "num": 3, "bank": "exam1", "match130": null, "q": "Theo Hồ Chí Minh, người cách mạng phải có đạo đức cách mạng mới:", "options": ["Hoàn thành được nhiệm vụ cách mạng", "Lãnh đạo được nhân dân", "Sử dụng được", "Xây dựng được chủ nghĩa xã hội"]}, {"uid": "ex1_4", "id": 4, "num": 4, "bank": "exam1", "match130": null, "q": "Hồ Chí Minh đã đề ra mấy nguyên tắc xây dựng chủ nghĩa xã hội trong thời kỳ quá độ?", "options": ["Hồ Chí Minh đã đề ra 04 nguyên tắc", "Hồ Chí Minh đã đề ra 03 nguyên tắc", "Hồ Chí Minh đã đề ra 05 nguyên tắc", "Hồ Chí Minh đã đề ra 06 nguyên tắc"]}, {"uid": "ex1_5", "id": 5, "num": 5, "bank": "exam1", "match130": null, "q": "Về Thái Lan, Nguyễn Ái Quốc đã dùng bí danh gì để hoạt động?", "options": ["Chín Thầu", "Lý Thụy", "Tống Văn Sơ", "Ông Ké"]}, {"uid": "ex1_6", "id": 6, "num": 6, "bank": "exam1", "match130": 126, "q": "Hồ Chí Minh đã nêu mấy phẩm chất đạo đức của người Việt Nam?", "options": ["4 phẩm chất", "7 phẩm chất", "6 phẩm chất", "5 phẩm chất"]}, {"uid": "ex1_7", "id": 7, "num": 7, "bank": "exam1", "match130": null, "q": "Địa danh nào sau đây là quê hương của Chủ tịch Hồ Chí Minh?", "options": ["Làng Sen – Kim Liên – Nam Đàn – Nghệ An", "Làng Sen – Kim Liên – Thanh Chương – Nghệ An", "Làng Sen – Kim Liên – Nam Đàn – Nghệ Tĩnh", "Làng Sen – Thanh Chương – Hà Tĩnh"]}, {"uid": "ex1_8", "id": 8, "num": 8, "bank": "exam1", "match130": 130, "q": "Chọn câu trả lời đúng: Theo Hồ Chí Minh, “giặc nội xâm” bao gồm những loại nào?", "options": ["Tham ô, lãng phí, quan liêu", "Tham ô, lãng phí, ngoại xâm", "Tham ô, quan liêu, chủ nghĩa cá nhân", "Tất cả đều đúng"]}, {"uid": "ex1_9", "id": 9, "num": 9, "bank": "exam1", "match130": null, "q": "Thân mẫu Hồ Chí Minh là bà Hoàng Thị Loan, bà mất lúc bao nhiêu tuổi? Ở đâu?", "options": ["33 tuổi ở Huế", "34 tuổi ở Huế", "33 tuổi ở Nghệ An", "34 tuổi ở Nghệ An"]}, {"uid": "ex1_12", "id": 10, "num": 12, "bank": "exam1", "match130": 3, "q": "Nguyễn Sinh Cung đổi tên là Nguyễn Tất Thành năm nào?", "options": ["Năm 1901", "Năm 1905", "Năm 1908", "Năm 1911"]}, {"uid": "ex1_13", "id": 11, "num": 13, "bank": "exam1", "match130": 4, "q": "Nguyễn Tất Thành lấy tên là Nguyễn Ái Quốc khi nào?", "options": ["Khi viết Yêu sách 8 điểm gửi Hội nghị Vécxây 1919", "Khi lên tàu từ Bến Nhà Rồng năm 1911", "Khi tham gia sáng lập Đảng Cộng sản Pháp năm 1920", "Khi dự Đại hội V Quốc tế Cộng sản ở Liên Xô năm 1924"]}, {"uid": "ex1_14", "id": 12, "num": 14, "bank": "exam1", "match130": null, "q": "Nguyễn Ái Quốc lấy tên Hồ Chí Minh khi nào?", "options": ["Khi bị quân Tưởng Giới Thạch bắt 1942", "Khi trở về nước năm 1945", "Khi viết Tuyên ngôn Độc lập 1945", "Khi viết Di chúc 1965"]}, {"uid": "ex1_15", "id": 13, "num": 15, "bank": "exam1", "match130": 125, "q": "Hồ Chí Minh đã nêu mấy nguyên tắc xây dựng đạo đức?", "options": ["3 nguyên tắc", "2 nguyên tắc", "4 nguyên tắc", "5 nguyên tắc"]}, {"uid": "ex1_16", "id": 14, "num": 16, "bank": "exam1", "match130": 9, "q": "Nguyễn Ái Quốc đọc “Sơ thảo lần thứ nhất những Luận cương về vấn đề dân tộc và vấn đề thuộc địa” của V.I. Lênin, tìm thấy con đường giải phóng cho dân tộc Việt Nam vào ngày tháng, năm nào?", "options": ["Tháng 7/1920", "Tháng 6/1920", "Tháng 9/1920", "Tháng 12/1920"]}, {"uid": "ex1_17", "id": 15, "num": 17, "bank": "exam1", "match130": 28, "q": "Theo Hồ Chí Minh, ưu điểm lớn nhất của chủ nghĩa Mác - Lênin là:", "options": ["Phương pháp làm việc biện chứng", "Bản chất cách mạng", "Bản chất khoa học", "Chủ nghĩa nhân đạo triệt để"]}, {"uid": "ex1_18", "id": 16, "num": 18, "bank": "exam1", "match130": 29, "q": "Theo Hồ Chí Minh, ưu điểm lớn nhất của Học thuyết Khổng Tử là?", "options": ["Sự tu dưỡng đạo đức cá nhân", "Tinh thần hiếu học", "Tinh thần nhân nghĩa", "Quản lý xã hội bằng đạo đức"]}, {"uid": "ex1_19", "id": 17, "num": 19, "bank": "exam1", "match130": 14, "q": "Trong quá trình hình thành và phát triển Tư tưởng Hồ Chí Minh, giai đoạn có ý nghĩa vạch đường đi cho cách mạng Việt Nam là giai đoạn:", "options": ["Từ 1921 đến 1930", "Trước 1911", "Từ 1911 đến 1920", "Từ 1930 đến 1945"]}, {"uid": "ex1_20", "id": 18, "num": 20, "bank": "exam1", "match130": 111, "q": "Nguyên tắc nào sau đây được gọi là nguyên tắc tổ chức?", "options": ["Tập trung dân chủ", "Tập thể lãnh đạo, cá nhân phụ trách", "Tự phê bình và phê bình", "Kỷ luật, nghiêm minh tự giác"]}, {"uid": "ex1_21", "id": 19, "num": 21, "bank": "exam1", "match130": null, "q": "Tìm 1 điểm viết sai sự kiện trong đoạn viết sau: “Trong 10 năm 1921 - 1930 của quá trình tìm đường cứu nước, Nguyễn Ái Quốc đã”:", "options": ["Sáng lập Đảng Cộng sản Đông Dương", "Sáng lập Hội Liên hiệp các dân tộc thuộc địa", "Dự Đại hội V của Quốc tế Cộng sản", "Xuất bản Đường Kách mệnh"]}, {"uid": "ex1_22", "id": 20, "num": 22, "bank": "exam1", "match130": null, "q": "Nguyên tắc nào được gọi là nguyên tắc lãnh đạo?", "options": ["Tập thể lãnh đạo, cá nhân phụ trách", "Tập trung dân chủ", "Tự phê bình và phê bình", "Kỷ luật nghiêm minh và tự giác"]}, {"uid": "ex1_23", "id": 21, "num": 23, "bank": "exam1", "match130": null, "q": "Tác phẩm: “Bản án chế độ thực dân Pháp” xuất bản lần đầu tiên vào năm nào? Bằng tiếng gì?", "options": ["Năm 1925 – tiếng Pháp", "Năm 1924 – tiếng Nga", "Năm 1926 – tiếng Anh", "Năm 1927 – tiếng Hán"]}, {"uid": "ex1_24", "id": 22, "num": 24, "bank": "exam1", "match130": 19, "q": "Các bài giảng của Nguyễn Ái Quốc tại các lớp huấn luyện cán bộ được tập hợp và xuất bản thành tác phẩm nào?", "options": ["Đường Kách mệnh", "Bản án chế độ thực dân Pháp", "Cương lĩnh thành lập Đảng", "Luận cương tháng 10 năm 1930"]}, {"uid": "ex1_25", "id": 23, "num": 25, "bank": "exam1", "match130": 61, "q": "Theo Tư tưởng Hồ Chí Minh, cách mạng giải phóng dân tộc muốn giành được thắng lợi phải theo con đường nào?", "options": ["Con đường cách mạng vô sản", "Con đường theo lập trường phong kiến", "Con đường theo lập trường tư sản", "Con đường quân chủ lập hiến"]}, {"uid": "ex1_26", "id": 24, "num": 26, "bank": "exam1", "match130": 20, "q": "Từ năm 1920 đến năm 1945, Hồ Chí Minh bị bắt vào tù mấy lần?", "options": ["2 lần", "3 lần", "4 lần", "5 lần"]}, {"uid": "ex1_27", "id": 25, "num": 27, "bank": "exam1", "match130": 49, "q": "Câu nói “Nước Việt Nam có quyền hưởng tự do và độc lập và sự thật đã trở thành một nước tự do và độc lập” của Hồ Chí Minh được nói trong tác phẩm nào?", "options": ["Tuyên ngôn Độc lập 1945", "Đường Kách mệnh", "Lời kêu gọi toàn quốc kháng chiến 1946", "Sửa đổi lối làm việc 1947"]}, {"uid": "ex1_28", "id": 26, "num": 28, "bank": "exam1", "match130": 21, "q": "Hồ Chí Minh bắt đầu viết Di chúc vào thời gian nào?", "options": ["Năm 1965", "Năm 1954", "Năm 1960", "Năm 1969"]}, {"uid": "ex1_29", "id": 27, "num": 29, "bank": "exam1", "match130": null, "q": "Chọn cụm từ đúng điền vào chỗ trống: “...”. Hồ Chí Minh khẳng định: “Tôi chỉ có một ham muốn, ham muốn tột bậc, là làm sao cho nước ta được “...”, dân ta được hoàn toàn tự do, đồng bào ta ai cũng có cơm ăn áo mặc, ai cũng được học hành”.", "options": ["Hoàn toàn độc lập", "Nhanh chóng độc lập", "Thắng lợi", "Giải phóng"]}, {"uid": "ex1_30", "id": 28, "num": 30, "bank": "exam1", "match130": null, "q": "Theo Tư tưởng Hồ Chí Minh, Đoàn kết dân tộc là vấn đề có ý nghĩa:", "options": ["Chiến lược", "Quan trọng", "Sách lược", "To lớn"]}, {"uid": "ex1_31", "id": 29, "num": 31, "bank": "exam1", "match130": null, "q": "Theo Tư tưởng Hồ Chí Minh, yếu tố nào được xác định là mục tiêu, nhiệm vụ hàng đầu của Đảng, của dân tộc?", "options": ["Đại đoàn kết dân tộc", "Đoàn kết dân tộc kết hợp với đoàn kết quốc tế", "Giải phóng dân tộc", "Đoàn kết quốc tế"]}, {"uid": "ex1_32", "id": 30, "num": 32, "bank": "exam1", "match130": null, "q": "Theo quan điểm Hồ Chí Minh, có mấy nguyên tắc xây dựng Mặt trận dân tộc thống nhất?", "options": ["Có 4 nguyên tắc", "Có 3 nguyên tắc", "Có 5 nguyên tắc", "Có 6 nguyên tắc"]}, {"uid": "ex1_33", "id": 31, "num": 33, "bank": "exam1", "match130": 120, "q": "“Cách mệnh trước hết phải có cái gì? Trước hết phải có đảng cách mệnh, để trong thì vận động và tổ chức dân chúng, ngoài thì liên lạc với dân tộc bị áp bức và vô sản giai cấp ở mọi nơi. Đảng có vững thì cách mệnh mới thành công, cũng như người cầm lái có vững thuyền mới chạy” được trích từ tác phẩm nào của Hồ Chí Minh?", "options": ["Đường Kách mệnh", "Bản án chế độ thực dân Pháp", "Chính cương vắn tắt", "Thường thức chính trị"]}, {"uid": "ex1_34", "id": 32, "num": 34, "bank": "exam1", "match130": null, "q": "Chọn cụm từ đúng nhất theo Tư tưởng Hồ Chí Minh điền vào chỗ trống câu: “Cái đức sẽ sinh ra...”", "options": ["Cái trí", "Cái tài", "Cái dũng", "Cái nhân"]}, {"uid": "ex1_35", "id": 33, "num": 35, "bank": "exam1", "match130": 24, "q": "Khái niệm Tư tưởng Hồ Chí Minh lần đầu tiên được Đảng ta trình bày trong Đại hội Đảng toàn quốc lần thứ mấy?", "options": ["Đại hội Đảng toàn quốc lần thứ VII", "Đại hội Đảng toàn quốc lần thứ VI", "Đại hội Đảng toàn quốc lần thứ IX", "Đại hội Đảng toàn quốc lần thứ XI"]}, {"uid": "ex1_36", "id": 34, "num": 36, "bank": "exam1", "match130": 71, "q": "Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên chủ nghĩa xã hội (1991) nêu mấy đặc trưng bản chất của chủ nghĩa xã hội? Bổ sung đặc trưng mấy?", "options": ["Nêu 6 đặc trưng, bổ sung đặc trưng 6", "Nêu 5 đặc trưng, bổ sung đặc trưng 3", "Nêu 6 đặc trưng, bổ sung đặc trưng 3", "Nêu 6 đặc trưng, bổ sung đặc trưng 5"]}, {"uid": "ex1_37", "id": 35, "num": 37, "bank": "exam1", "match130": 72, "q": "Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên chủ nghĩa xã hội (2011) nêu mấy đặc trưng bản chất của chủ nghĩa xã hội? Bổ sung đặc trưng mấy?", "options": ["Nêu 8 đặc trưng, bổ sung đặc trưng 1 và 7", "Nêu 7 đặc trưng, bổ sung đặc trưng 1 và 7", "Nêu 7 đặc trưng, bổ sung đặc trưng 1 và 6", "Nêu 5 đặc trưng, bổ sung đặc trưng 1 và 5"]}, {"uid": "ex1_38", "id": 36, "num": 38, "bank": "exam1", "match130": 126, "q": "Theo Hồ Chí Minh, chuẩn mực (phẩm chất) đạo đức cách mạng nào được xem là bao trùm, chi phối các chuẩn mực đạo đức khác?", "options": ["Trung với nước, hiếu với dân", "Cần, kiệm, liêm, chính, chí công vô tư", "Thương yêu con người, sống có tình có nghĩa", "Tinh thần quốc tế trong sáng"]}], "exam2": [{"uid": "ex2_1", "id": 1, "num": 1, "bank": "exam2", "match130": 56, "q": "Xã hội Việt Nam cuối thế kỷ XIX - đầu thế kỷ XX có hai mâu thuẫn cơ bản nào?", "options": ["Mâu thuẫn giữa nông dân với địa chủ và giữa dân tộc với thực dân Pháp.", "Mâu thuẫn giữa nông dân với địa chủ và giữa công nhân với tư sản.", "Mâu thuẫn giữa công nhân với tư sản và giữa dân tộc với thực dân Pháp.", "Mâu thuẫn giữa công nhân với tư sản và giữa tư sản với địa chủ."]}, {"uid": "ex2_2", "id": 2, "num": 2, "bank": "exam2", "match130": 29, "q": "Theo Hồ Chí Minh, ưu điểm lớn nhất của Học thuyết Khổng Tử là:", "options": ["Sự tu dưỡng đạo đức cá nhân.", "Tinh thần hiếu học.", "Tinh thần nhân nghĩa.", "Quản lý xã hội bằng đạo đức."]}, {"uid": "ex2_3", "id": 3, "num": 3, "bank": "exam2", "match130": null, "q": "Theo tư tưởng Hồ Chí Minh, Đoàn kết dân tộc là vấn đề có ý nghĩa:", "options": ["Chiến lược.", "Quan trọng.", "Sách lược.", "To lớn."]}, {"uid": "ex2_4", "id": 4, "num": 4, "bank": "exam2", "match130": 111, "q": "Nguyên tắc nào sau đây được gọi là nguyên tắc tổ chức?", "options": ["Tập trung dân chủ.", "Tập thể lãnh đạo, cá nhân phụ trách.", "Tự phê bình và phê bình.", "Kỷ luật nghiêm minh và tự giác."]}, {"uid": "ex2_5", "id": 5, "num": 5, "bank": "exam2", "match130": 49, "q": "Câu nói “Nước Việt Nam có quyền hưởng tự do và độc lập, và sự thật đã trở thành một nước tự do độc lập” của Hồ Chí Minh được nói trong tác phẩm nào?", "options": ["Tuyên ngôn độc lập năm 1945.", "Đường cách mệnh.", "Lời kêu gọi toàn quốc kháng chiến 1946.", "Sửa đổi lối làm việc 1947."]}, {"uid": "ex2_6", "id": 6, "num": 6, "bank": "exam2", "match130": null, "q": "Chọn cụm từ đúng điền vào chỗ trống “.........” theo tư tưởng Hồ Chí Minh: “Toàn thể dân tộc Việt Nam quyết đem “.........” để giữ vững quyền tự do, độc lập ấy”", "options": ["Tất cả tinh thần và lực lượng, tính mạng và của cải.", "Tất cả tinh thần và lực lượng.", "Toàn bộ sức lực.", "Toàn bộ của cải."]}, {"uid": "ex2_7", "id": 7, "num": 7, "bank": "exam2", "match130": null, "q": "Địa danh nào sau đây là quê hương của Chủ tịch Hồ Chí Minh?", "options": ["Kim Liên – Nam Đàn – Nghệ An.", "Kim Liên – Thanh Chương – Nghệ An.", "Kim Liên – Nam Đàn – Nghệ Tĩnh.", "Kim Liên – Thanh Chương – Hà Tĩnh."]}, {"uid": "ex2_8", "id": 8, "num": 8, "bank": "exam2", "match130": 19, "q": "Các bài giảng của Nguyễn Ái Quốc tại các lớp huấn luyện cán bộ được tập hợp và xuất bản thành tác phẩm nào?", "options": ["Đường Kách mệnh.", "Bản án chế độ thực dân Pháp.", "Cương lĩnh thành lập Đảng.", "Luận cương tháng 10 năm 1930."]}, {"uid": "ex2_9", "id": 9, "num": 9, "bank": "exam2", "match130": null, "q": "Nguyễn Ái Quốc lấy tên Hồ Chí Minh khi nào?", "options": ["Khi bị quân Tưởng Giới Thạch bắt 1942.", "Khi trở về nước năm 1941.", "Khi viết Tuyên ngôn độc lập năm 1945.", "Khi viết Di chúc năm 1965."]}, {"uid": "ex2_10", "id": 10, "num": 10, "bank": "exam2", "match130": 3, "q": "Nguyễn Sinh Cung đổi tên là Nguyễn Tất Thành năm nào?", "options": ["Năm 1901.", "Năm 1905.", "Năm 1908.", "Năm 1911."]}, {"uid": "ex2_11", "id": 11, "num": 11, "bank": "exam2", "match130": null, "q": "Về Cao Bằng, Nguyễn Ái Quốc đã dùng bí danh gì để hoạt động?", "options": ["Già Thu.", "Lý Thụy.", "Tống Văn Sơ.", "Chín Thầu."]}, {"uid": "ex2_12", "id": 12, "num": 12, "bank": "exam2", "match130": 9, "q": "Nguyễn Ái Quốc đọc “Sơ thảo lần thứ nhất những Luận cương về vấn đề dân tộc và vấn đề thuộc địa” của V.I.Lênin, tìm thấy con đường giải phóng cho dân tộc Việt Nam vào tháng, năm nào?", "options": ["Tháng 7/1920.", "Tháng 6/1920.", "Tháng 9/1920.", "Tháng 12/1920."]}, {"uid": "ex2_13", "id": 13, "num": 13, "bank": "exam2", "match130": 50, "q": "Nội dung cốt lõi trong nghiên cứu hệ thống các quan điểm lý luận về cách mạng Việt Nam của môn học tư tưởng Hồ Chí Minh là:", "options": ["Tư tưởng về độc lập dân tộc gắn liền với chủ nghĩa xã hội.", "Tư tưởng về con đường cách mạng vô sản để giải phóng dân tộc.", "Tư tưởng về sự lãnh đạo của Đảng Cộng sản.", "Tư tưởng về chủ nghĩa xã hội."]}, {"uid": "ex2_14", "id": 14, "num": 14, "bank": "exam2", "match130": null, "q": "Thân mẫu của Hồ Chí Minh là bà Hoàng Thị Loan, bà mất ở đâu?", "options": ["Huế.", "Nghệ An.", "Vinh.", "Hà Tĩnh."]}, {"uid": "ex2_15", "id": 15, "num": 15, "bank": "exam2", "match130": 61, "q": "Theo tư tưởng Hồ Chí Minh cách mạng giải phóng dân tộc muốn giành được thắng lợi phải theo con đường nào?", "options": ["Con đường cách mạng vô sản.", "Con đường theo lập trường phong kiến.", "Con đường theo lập trường tư sản.", "Con đường quân chủ lập hiến."]}, {"uid": "ex2_16", "id": 16, "num": 16, "bank": "exam2", "match130": null, "q": "Tác phẩm “Bản án chế độ thực dân Pháp” xuất bản lần đầu tiên vào năm nào? Bằng tiếng gì?", "options": ["Năm 1925 – Tiếng Pháp.", "Năm 1924 - Tiếng Nga.", "Năm 1926 – Tiếng Anh.", "Năm 1927 – Tiếng Hán."]}, {"uid": "ex2_17", "id": 17, "num": 17, "bank": "exam2", "match130": 63, "q": "Vấn đề dân tộc trong tư tưởng Hồ Chí Minh là vấn đề:", "options": ["Dân tộc thuộc địa", "Dân tộc nói chung.", "Dân tộc phương Đông.", "Dân tộc tư sản."]}, {"uid": "ex2_18", "id": 18, "num": 18, "bank": "exam2", "match130": 20, "q": "Từ năm 1920 đến năm 1945, Hồ Chí Minh bị bắt vào tù mấy lần?", "options": ["2 lần.", "3 lần.", "4 lần.", "1 lần."]}, {"uid": "ex2_19", "id": 19, "num": 19, "bank": "exam2", "match130": 125, "q": "Hồ Chí Minh đã nêu mấy nguyên tắc xây dựng đạo đức?", "options": ["3 nguyên tắc.", "2 nguyên tắc.", "4 nguyên tắc.", "5 nguyên tắc."]}, {"uid": "ex2_20", "id": 20, "num": 20, "bank": "exam2", "match130": null, "q": "Chọn cụm từ đúng điền vào chỗ trống “.........”. Hồ Chí Minh khẳng định: “Tôi chỉ có một ham muốn, ham muốn tột bậc, là làm sao cho nước ta được “.......”, dân ta được hoàn toàn tự do, đồng bào ta ai cũng có cơm ăn áo mặc, ai cũng được học hành”.", "options": ["Hoàn toàn độc lập.", "Nhanh chóng độc lập.", "Thắng lợi.", "Giải phóng."]}, {"uid": "ex2_21", "id": 21, "num": 21, "bank": "exam2", "match130": 4, "q": "Nguyễn Tất Thành lấy tên là Nguyễn Ái Quốc khi nào?", "options": ["Khi viết Yêu sách 8 điểm gửi Hội nghị Vecxay năm 1919.", "Khi lên tàu từ bến Nhà Rồng năm 1911.", "Khi tham gia sáng lập Đảng Cộng sản Pháp năm 1920.", "Khi dự Đại hội lần thứ V Quốc tế Cộng sản ở Liên Xô năm 1924."]}, {"uid": "ex2_22", "id": 22, "num": 22, "bank": "exam2", "match130": null, "q": "Chọn cụm từ đúng nhất theo tư tưởng Hồ Chí Minh điền vào chỗ trống câu: Nhà nước của dân là ....", "options": ["Dân là chủ nhà nước, quyền lực nhà nước thuộc về nhân dân.", "Nhà nước do nhân dân tổ chức nên.", "Nhà nước phục vụ nhân dân, đem lại lợi ích cho nhân dân.", "Tất cả đáp án đều sai."]}, {"uid": "ex2_23", "id": 23, "num": 23, "bank": "exam2", "match130": 130, "q": "Chọn câu trả lời đúng: Theo Hồ Chí Minh, “giặc nội xâm” bao gồm những loại nào?", "options": ["Tất cả các đáp án A, B, C. (Tham ô, Lãng phí, Quan liêu)", "Tham ô.", "Lãng phí.", "Quan liêu."]}, {"uid": "ex2_24", "id": 24, "num": 24, "bank": "exam2", "match130": null, "q": "Nguyên tắc nào sau đây được gọi là nguyên tắc lãnh đạo?", "options": ["Tập thể lãnh đạo, cá nhân phụ trách.", "Tập trung dân chủ.", "Tự phê bình và phê bình.", "Kỷ luật nghiêm minh và tự giác."]}, {"uid": "ex2_25", "id": 25, "num": 25, "bank": "exam2", "match130": 24, "q": "Tại Đại hội Đảng toàn quốc lần thứ mấy Đảng ta khẳng định: “Đảng lấy chủ nghĩa Mác-Lênin và tư tưởng Hồ Chí Minh làm nền tảng tư tưởng và kim chỉ nam cho hành động”?", "options": ["Đại hội Đảng toàn quốc lần thứ VII", "Đại hội Đảng toàn quốc lần thứ VI.", "Đại hội Đảng toàn quốc lần thứ VIII", "Đại hội Đảng toàn quốc lần thứ IX."]}, {"uid": "ex2_26", "id": 26, "num": 26, "bank": "exam2", "match130": 126, "q": "Hồ Chí Minh đã nêu mấy chuẩn mực đạo đức của người Việt Nam?", "options": ["4 chuẩn mực.", "5 chuẩn mực.", "6 chuẩn mực.", "3 chuẩn mực."]}, {"uid": "ex2_27", "id": 27, "num": 27, "bank": "exam2", "match130": 7, "q": "Thân mẫu của Hồ Chí Minh là bà Hoàng Thị Loan, bà sinh được mấy người con?", "options": ["Bốn người con.", "Hai người con.", "Ba người con.", "Năm người con."]}, {"uid": "ex2_28", "id": 28, "num": 28, "bank": "exam2", "match130": 24, "q": "Khái niệm tư tưởng Hồ Chí Minh lần đầu tiên được Đảng ta trình bày tại Đại hội Đảng toàn quốc lần thứ mấy?", "options": ["Đại hội Đảng toàn quốc lần thứ VII.", "Đại hội Đảng toàn quốc lần thứ VI.", "Đại hội Đảng toàn quốc lần thứ IX.", "Đại hội Đảng toàn quốc lần thứ XI."]}, {"uid": "ex2_29", "id": 29, "num": 29, "bank": "exam2", "match130": 21, "q": "Hồ Chí Minh bắt đầu viết Di chúc vào thời gian nào?", "options": ["Năm 1965.", "Năm 1954.", "Năm 1960.", "Năm 1969."]}, {"uid": "ex2_30", "id": 30, "num": 30, "bank": "exam2", "match130": 4, "q": "Thay mặt những người Việt Nam yêu nước tại Pháp, Nguyễn Ái Quốc gửi đến Hội nghị Vecxay bản yêu sách của nhân dân An Nam gồm mấy điểm?", "options": ["8 điểm.", "6 điểm.", "7 điểm.", "9 điểm."]}, {"uid": "ex2_31", "id": 31, "num": 31, "bank": "exam2", "match130": 120, "q": "Luận điểm: “Cách mệnh trước hết phải có cái gì? Trước hết phải có đảng cách mệnh, để trong thì vận động và tổ chức dân chúng, ngoài thì liên lạc với dân tộc bị áp bức và vô sản giai cấp ở mọi nơi. Đảng có vững thì cách mệnh mới thành công, cũng như người cầm lái có vững thuyền mới chạy” được trích từ tác phẩm nào của Hồ Chí Minh?", "options": ["Đường cách mệnh.", "Bản án chế độ thực dân Pháp.", "Chánh cương vắn tắt.", "Thường thức chính trị."]}, {"uid": "ex2_32", "id": 32, "num": 32, "bank": "exam2", "match130": null, "q": "Hồ Chí Minh, lần đầu tiên đặt chân lên đất Pháp tại bến cảng nào?", "options": ["Mác – Xây.", "La -Ha -vơ", "Đoong kéc.", "Bốc - đô."]}, {"uid": "ex2_33", "id": 33, "num": 33, "bank": "exam2", "match130": 12, "q": "Giai đoạn hình thành tư tưởng yêu nước và chí hướng cách mạng của Hồ Chí Minh là giai đoạn:", "options": ["Trước năm 1911.", "Từ 1911 đến 1920.", "Từ 1921 đến 1930.", "Từ 1930 đến 1945."]}, {"uid": "ex2_34", "id": 34, "num": 34, "bank": "exam2", "match130": 33, "q": "Huyện Bình Khê, nơi cụ Nguyễn Sinh Sắc - thân phụ của Hồ Chí Minh có thời kỳ làm quan tri huyện thuộc tỉnh nào?", "options": ["Bình Định.", "Quảng Nam.", "Quảng Ngãi.", "Quảng Bình."]}, {"uid": "ex2_35", "id": 35, "num": 35, "bank": "exam2", "match130": 28, "q": "Theo Hồ Chí Minh, ưu điểm lớn nhất của chủ nghĩa Mác-Lênin là:", "options": ["Phương pháp làm việc biện chứng.", "Bản chất cách mạng.", "Bản chất khoa học.", "Chủ nghĩa nhân đạo triệt để."]}, {"uid": "ex2_36", "id": 36, "num": 36, "bank": "exam2", "match130": null, "q": "Theo tư tưởng Hồ Chí Minh, yếu tố nào được xác định là mục tiêu, nhiệm vụ hàng đầu của Đảng, của dân tộc?", "options": ["Đại đoàn kết dân tộc.", "Đoàn kết dân tộc kết hợp với đoàn kết quốc tế", "Giải phóng dân tộc.", "Đoàn kết quốc tế."]}, {"uid": "ex2_37", "id": 37, "num": 37, "bank": "exam2", "match130": 94, "q": "Theo quan điểm của Chủ tịch Hồ Chí Minh, văn hóa có mấy tính chất?", "options": ["3 tính chất", "4 tính chất", "5 tính chất", "2 tính chất"]}, {"uid": "ex2_38", "id": 38, "num": 38, "bank": "exam2", "match130": null, "q": "Tìm một điểm viết sai sự kiện trong đoạn viết sau: Trong 10 năm 1921-1930 của quá trình tìm đường cứu nước, Nguyễn Ái Quốc đã:", "options": ["Sáng lập Đảng Cộng sản Đông Dương.", "Sáng lập Hội liên hiệp các dân tộc thuộc địa.", "Dự Đại hội V của Quốc tế cộng sản.", "Xuất bản Đường Kách mệnh."]}, {"uid": "ex2_39", "id": 39, "num": 39, "bank": "exam2", "match130": null, "q": "Nguồn gốc tư tưởng lý luận của tư tưởng Hồ Chí Minh là:", "options": ["Giá trị văn hóa dân tộc; tinh hoa văn hóa nhân loại; chủ nghĩa Mác-Lênin.", "Giá trị văn hóa dân tộc; tinh hoa văn hóa phương Tây; chủ nghĩa Mác-Lênin.", "Chủ nghĩa yêu nước Việt Nam; tinh hoa văn hóa nhân loại; chủ nghĩa Mác-Lênin.", "Chủ nghĩa yêu nước Việt Nam; tinh hoa văn hóa phương Đông; chủ nghĩa Mác-Lênin."]}, {"uid": "ex2_40", "id": 40, "num": 40, "bank": "exam2", "match130": 37, "q": "Chọn cụm từ đúng điền vào chỗ trống “.........” theo tư tưởng Hồ Chí Minh: “Toàn quốc đồng bào hãy đứng dậy “.........” mà tự giải phóng cho ta”.", "options": ["Đem sức ta.", "Dựa vào sự giúp đỡ quốc tế.", "Dựa vào sự đoàn kết toàn dân.", "Dưới sự lãnh đạo của Đảng."]}]};
+    const STORAGE_KEY = "tthcm_quiz_v2";
+    const LEGACY_KEY = "tthcm_quiz_v1";
     const LETTERS = ["A", "B", "C", "D"];
 
+    const FILTERS_BY_MODE = {
+      bank130: [
+        { id: "all", label: "Tất cả (130)" },
+        { id: "1-30", label: "Câu 1–30" },
+        { id: "31-60", label: "Câu 31–60" },
+        { id: "61-90", label: "Câu 61–90" },
+        { id: "91-130", label: "Câu 91–130" },
+        { id: "wrong130", label: "Câu sai (0)" }
+      ],
+      exams: [
+        { id: "exam1", label: "Đề 1 - Giấy thật (36 câu)" },
+        { id: "exam2", label: "Đề 2 - File chụp (40 câu)" },
+        { id: "new_only", label: "Câu mới ngoài 130 câu" },
+        { id: "wrong_exams", label: "Câu sai Đề thi (0)" }
+      ]
+    };
+
     let state = {
-      answers: {},   // { [qId]: chosenOriginalIndex (0..3) }
-      orders: {},    // { [qId]: [2, 0, 3, 1] } shuffled permutation of [0,1,2,3]
-      filter: "all",
+      mode: "bank130",
+      filter130: "all",
+      filterExams: "exam1",
+      answers: {},   // { [uid]: chosenOrigIdx }
+      orders: {},    // { [uid]: [2, 0, 3, 1] }
       autoNext: true,
       theme: window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
     };
@@ -351,10 +394,15 @@
       return a;
     }
 
-    function ensureOrders(forceReshuffle = false) {
-      for (const q of QUESTIONS) {
-        if (forceReshuffle || !Array.isArray(state.orders[q.id]) || state.orders[q.id].length !== 4) {
-          state.orders[q.id] = shuffleArray([0, 1, 2, 3]);
+    function allItems() {
+      return [...DATA.bank130, ...DATA.exam1, ...DATA.exam2];
+    }
+
+    function ensureOrders(uids = null) {
+      const list = uids || allItems().map(x => x.uid);
+      for (const uid of list) {
+        if (!Array.isArray(state.orders[uid]) || state.orders[uid].length !== 4) {
+          state.orders[uid] = shuffleArray([0, 1, 2, 3]);
         }
       }
     }
@@ -363,11 +411,28 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
-          state = { ...state, ...parsed };
+          state = { ...state, ...JSON.parse(raw) };
+        } else {
+          // Migrate v1 progress for 130 questions seamlessly
+          const oldRaw = localStorage.getItem(LEGACY_KEY);
+          if (oldRaw) {
+            const old = JSON.parse(oldRaw);
+            if (old.answers) {
+              for (const [k, v] of Object.entries(old.answers)) {
+                state.answers[`b130_${k}`] = v;
+              }
+            }
+            if (old.orders) {
+              for (const [k, v] of Object.entries(old.orders)) {
+                state.orders[`b130_${k}`] = v;
+              }
+            }
+            if (old.theme) state.theme = old.theme;
+            if (typeof old.autoNext === "boolean") state.autoNext = old.autoNext;
+          }
         }
       } catch (e) {}
-      ensureOrders(false);
+      ensureOrders();
     }
 
     function saveState() {
@@ -381,38 +446,77 @@
       document.getElementById("btnTheme").textContent = state.theme === "dark" ? "☀️ Sáng" : "🌙 Tối";
     }
 
+    function getActiveFilter() {
+      return state.mode === "bank130" ? state.filter130 : state.filterExams;
+    }
+
+    function getActivePool() {
+      if (state.mode === "bank130") return DATA.bank130;
+      const f = state.filterExams;
+      if (f === "exam1") return DATA.exam1;
+      if (f === "exam2") return DATA.exam2;
+      return [...DATA.exam1, ...DATA.exam2];
+    }
+
     function getFilteredQuestions() {
-      const f = state.filter;
-      if (f === "1-30") return QUESTIONS.filter(q => q.id >= 1 && q.id <= 30);
-      if (f === "31-60") return QUESTIONS.filter(q => q.id >= 31 && q.id <= 60);
-      if (f === "61-90") return QUESTIONS.filter(q => q.id >= 61 && q.id <= 90);
-      if (f === "91-130") return QUESTIONS.filter(q => q.id >= 91 && q.id <= 130);
-      if (f === "wrong") return QUESTIONS.filter(q => state.answers[q.id] !== undefined && state.answers[q.id] !== 0);
-      return QUESTIONS;
+      if (state.mode === "bank130") {
+        const f = state.filter130;
+        if (f === "1-30") return DATA.bank130.filter(q => q.num >= 1 && q.num <= 30);
+        if (f === "31-60") return DATA.bank130.filter(q => q.num >= 31 && q.num <= 60);
+        if (f === "61-90") return DATA.bank130.filter(q => q.num >= 61 && q.num <= 90);
+        if (f === "91-130") return DATA.bank130.filter(q => q.num >= 91 && q.num <= 130);
+        if (f === "wrong130") return DATA.bank130.filter(q => state.answers[q.uid] !== undefined && state.answers[q.uid] !== 0);
+        return DATA.bank130;
+      } else {
+        const f = state.filterExams;
+        if (f === "exam1") return DATA.exam1;
+        if (f === "exam2") return DATA.exam2;
+        if (f === "new_only") return [...DATA.exam1, ...DATA.exam2].filter(q => !q.match130);
+        if (f === "wrong_exams") return [...DATA.exam1, ...DATA.exam2].filter(q => state.answers[q.uid] !== undefined && state.answers[q.uid] !== 0);
+        return DATA.exam1;
+      }
+    }
+
+    function renderFilterBar() {
+      const bar = document.getElementById("filterBar");
+      const items = FILTERS_BY_MODE[state.mode];
+      const activeF = getActiveFilter();
+
+      const wrong130 = DATA.bank130.filter(q => state.answers[q.uid] !== undefined && state.answers[q.uid] !== 0).length;
+      const wrongExams = [...DATA.exam1, ...DATA.exam2].filter(q => state.answers[q.uid] !== undefined && state.answers[q.uid] !== 0).length;
+      const newCount = [...DATA.exam1, ...DATA.exam2].filter(q => !q.match130).length;
+
+      bar.innerHTML = items.map(item => {
+        let label = item.label;
+        if (item.id === "wrong130") label = `Câu làm sai (${wrong130})`;
+        if (item.id === "wrong_exams") label = `Câu sai Đề thi (${wrongExams})`;
+        if (item.id === "new_only") label = `Câu mới ngoài 130 (${newCount})`;
+        return `<button class="chip ${item.id === activeF ? "active" : ""}" data-filter="${item.id}">${label}</button>`;
+      }).join("");
+
+      document.querySelectorAll("#modeTabs .mode-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mode === state.mode);
+      });
     }
 
     function updateStats() {
-      const filtered = getFilteredQuestions();
-      const totalAll = QUESTIONS.length;
-      const answeredIds = Object.keys(state.answers);
-      const doneAll = answeredIds.length;
-      const correctAll = answeredIds.filter(id => state.answers[id] === 0).length;
-      const wrongAll = doneAll - correctAll;
-      const rate = doneAll > 0 ? Math.round((correctAll / doneAll) * 100) : 0;
+      renderFilterBar();
+      const list = getFilteredQuestions();
+      const pool = state.mode === "bank130" ? DATA.bank130 : list;
+      const totalPool = pool.length || 1;
+      const answeredPool = pool.filter(q => state.answers[q.uid] !== undefined);
+      const doneCount = answeredPool.length;
+      const correctCount = answeredPool.filter(q => state.answers[q.uid] === 0).length;
+      const wrongCount = doneCount - correctCount;
+      const rate = doneCount > 0 ? Math.round((correctCount / doneCount) * 100) : 0;
 
-      // Progress bar reflects current filter view
-      const totalView = filtered.length || 1;
-      const doneView = filtered.filter(q => state.answers[q.id] !== undefined).length;
+      const totalView = list.length || 1;
+      const doneView = list.filter(q => state.answers[q.uid] !== undefined).length;
       document.getElementById("progressFill").style.width = `${Math.round((doneView / totalView) * 100)}%`;
 
-      document.getElementById("statDone").textContent = `${doneAll} / ${totalAll}`;
-      document.getElementById("statRate").textContent = `${rate}% đúng (${correctAll})`;
-      document.getElementById("statWrong").textContent = `${wrongAll} sai`;
-      document.getElementById("chipWrong").textContent = `Câu làm sai (${wrongAll})`;
-
-      document.querySelectorAll("#filterBar .chip").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.filter === state.filter);
-      });
+      document.getElementById("statDone").textContent = `${doneCount} / ${pool.length}`;
+      document.getElementById("statRate").textContent = `${rate}% đúng (${correctCount})`;
+      document.getElementById("statWrong").textContent = `${wrongCount} sai`;
       document.getElementById("chkAutoNext").checked = !!state.autoNext;
     }
 
@@ -431,8 +535,8 @@
       }
 
       container.innerHTML = list.map(q => {
-        const order = state.orders[q.id];
-        const chosenOrigIdx = state.answers[q.id];
+        const order = state.orders[q.uid];
+        const chosenOrigIdx = state.answers[q.uid];
         const isAnswered = chosenOrigIdx !== undefined;
         const isCorrect = chosenOrigIdx === 0;
 
@@ -443,6 +547,17 @@
             : `<span class="q-status wrong">✗ Sai</span>`;
         }
 
+        let sourceTag = "";
+        if (q.bank !== "130") {
+          const examName = q.bank === "exam1" ? "Đề 1 (Giấy)" : "Đề 2 (File)";
+          const matchTag = q.match130
+            ? `<span class="q-tag">Trùng Câu #${q.match130} bộ 130</span>`
+            : `<span class="q-tag new-q">★ Câu mới ngoài bộ 130</span>`;
+          sourceTag = `<span class="q-tag">${examName}</span>${matchTag}`;
+        }
+
+        const totalLabel = q.bank === "130" ? " / 130" : "";
+
         const optsHtml = order.map((origIdx, displayIdx) => {
           const letter = LETTERS[displayIdx];
           let cls = "opt-btn";
@@ -452,7 +567,7 @@
           }
           return `
             <button class="${cls}"
-              data-qid="${q.id}"
+              data-uid="${q.uid}"
               data-orig="${origIdx}"
               ${isAnswered ? "disabled" : ""}>
               <span class="opt-letter">${letter}</span>
@@ -461,9 +576,12 @@
         }).join("");
 
         return `
-          <article class="card" id="qcard-${q.id}">
+          <article class="card" id="qcard-${q.uid}">
             <div class="q-header">
-              <span>Câu ${q.id} / 130</span>
+              <div class="q-meta">
+                <span>Câu ${q.num}${totalLabel}</span>
+                ${sourceTag}
+              </div>
               ${badgeHtml}
             </div>
             <p class="q-text">${escapeHtml(q.q)}</p>
@@ -480,13 +598,12 @@
         .replace(/"/g, "&quot;");
     }
 
-    function handleAnswer(qId, chosenOrigIdx, cardEl) {
-      if (state.answers[qId] !== undefined) return;
-      state.answers[qId] = chosenOrigIdx;
+    function handleAnswer(uid, chosenOrigIdx, cardEl) {
+      if (state.answers[uid] !== undefined) return;
+      state.answers[uid] = chosenOrigIdx;
       saveState();
       updateStats();
 
-      // Instant DOM feedback on current card without re-rendering whole list
       const isCorrect = chosenOrigIdx === 0;
       const headerEl = cardEl.querySelector(".q-header");
       const statusHtml = isCorrect
@@ -506,8 +623,8 @@
           const allCards = Array.from(document.querySelectorAll(".card"));
           const idx = allCards.indexOf(cardEl);
           for (let i = idx + 1; i < allCards.length; i++) {
-            const nextId = Number(allCards[i].id.replace("qcard-", ""));
-            if (state.answers[nextId] === undefined) {
+            const nextUid = allCards[i].id.replace("qcard-", "");
+            if (state.answers[nextUid] === undefined) {
               allCards[i].scrollIntoView({ behavior: "smooth", block: "start" });
               return;
             }
@@ -516,23 +633,32 @@
       }
     }
 
-    // Event Listeners
-    document.getElementById("quizContainer").addEventListener("click", e => {
-      const btn = e.target.closest(".opt-btn");
-      if (!btn || btn.disabled) return;
-      const qId = Number(btn.dataset.qid);
-      const origIdx = Number(btn.dataset.orig);
-      const cardEl = document.getElementById(`qcard-${qId}`);
-      handleAnswer(qId, origIdx, cardEl);
+    document.getElementById("modeTabs").addEventListener("click", e => {
+      const btn = e.target.closest(".mode-tab");
+      if (!btn) return;
+      state.mode = btn.dataset.mode;
+      saveState();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
     document.getElementById("filterBar").addEventListener("click", e => {
       const chip = e.target.closest(".chip");
       if (!chip) return;
-      state.filter = chip.dataset.filter;
+      if (state.mode === "bank130") state.filter130 = chip.dataset.filter;
+      else state.filterExams = chip.dataset.filter;
       saveState();
       renderQuiz();
       window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("quizContainer").addEventListener("click", e => {
+      const btn = e.target.closest(".opt-btn");
+      if (!btn || btn.disabled) return;
+      const uid = btn.dataset.uid;
+      const origIdx = Number(btn.dataset.orig);
+      const cardEl = document.getElementById(`qcard-${uid}`);
+      handleAnswer(uid, origIdx, cardEl);
     });
 
     document.getElementById("chkAutoNext").addEventListener("change", e => {
@@ -547,28 +673,22 @@
     });
 
     document.getElementById("btnReset").addEventListener("click", () => {
-      const isFilteredRange = ["1-30", "31-60", "61-90", "91-130"].includes(state.filter);
-      const msg = isFilteredRange
-        ? `Làm lại và đảo lại đáp án cho chặng Câu ${state.filter} ( hay nhấn Cancel rồi chọn Tất cả để xóa toàn bộ 130 câu )?`
-        : "Xóa toàn bộ kết quả đã làm và đảo lại vị trí đáp án A/B/C/D của 130 câu?";
-      if (!confirm(msg)) return;
+      const currentList = getFilteredQuestions();
+      if (currentList.length === 0) return;
+      const label = state.mode === "bank130"
+        ? `mục đang chọn (${currentList.length} câu)`
+        : `đề thi đang chọn (${currentList.length} câu)`;
+      if (!confirm(`Làm lại từ đầu và đảo lại đáp án A/B/C/D cho ${label}?`)) return;
 
-      if (isFilteredRange) {
-        for (const q of getFilteredQuestions()) {
-          delete state.answers[q.id];
-          state.orders[q.id] = shuffleArray([0, 1, 2, 3]);
-        }
-      } else {
-        state.answers = {};
-        ensureOrders(true);
-        if (state.filter === "wrong") state.filter = "all";
+      for (const q of currentList) {
+        delete state.answers[q.uid];
+        state.orders[q.uid] = shuffleArray([0, 1, 2, 3]);
       }
       saveState();
       renderQuiz();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    // Init
     loadState();
     applyTheme();
     renderQuiz();
